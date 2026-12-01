@@ -1,82 +1,79 @@
 import React from "react";
 import { Box, Container, Stack } from "@mui/material";
-import AspectRatio from "@mui/joy/AspectRatio";
-import Card from "@mui/joy/Card";
-import CardOverflow from "@mui/joy/CardOverflow";
-import Typography from "@mui/joy/Typography";
-import { CssVarsProvider } from "@mui/joy/styles";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import Divider from "../../components/divider";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+import { useHistory } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrieveNewDishes } from "./selector";
+import { retrieveNewFurnitures } from "./selector";
 import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
-import { ProductCollection } from "../../../lib/enums/product.enum";
 
-// REDUX SLICE & SELECTOR
-const newDishesRetriever = createSelector(retrieveNewDishes, (newDishes) => ({
-  newDishes,
-}));
+const newFurnituresRetriever = createSelector(
+  retrieveNewFurnitures,
+  (newFurnitures) => ({
+    newFurnitures,
+  }),
+);
 
 export default function NewDishes() {
-  const { newDishes } = useSelector(newDishesRetriever);
+  const { newFurnitures } = useSelector(newFurnituresRetriever);
+  const history = useHistory();
 
-  console.log(newDishes);
   return (
-    <div className="new-products-frame">
+    <section className="new-products-frame">
       <Container>
         <Stack className="main">
-          <Box className="category-title">Fresh Menu</Box>
-          <Stack className="cards-frame">
-            <CssVarsProvider>
-              {newDishes.length !== 0 ? (
-                newDishes.map((product: Product) => {
-                  const imagePath = `${serverApi}/${product.productImages[0]}`;
-                  const sizeVolume =
-                    product.productCollection === ProductCollection.DRINK
-                      ? product.productVolume + "l"
-                      : product.productSize + " size";
-                  return (
-                    <Card key={product._id} variant="outlined" className="card">
-                      <CardOverflow>
-                        <div className="product-sale">{sizeVolume}</div>
-                        <AspectRatio ratio="1">
-                          <img src={imagePath} alt="" />
-                        </AspectRatio>
-                      </CardOverflow>
+          <div className="section-header-centered">
+            <span className="section-eyebrow">SEASONAL RELEASE</span>
+            <Box className="category-title">New Arrivals</Box>
+          </div>
 
-                      <CardOverflow variant="soft" className="product-detail">
-                        <Stack className="info">
-                          <Stack flexDirection={"row"}>
-                            <Typography className="title">
-                              {product.productName}
-                            </Typography>
-                            <Divider width="2" height="24" bg="#d9d9d9" />
-                            <Typography className="price">
-                              ${product.productPrice}
-                            </Typography>
-                          </Stack>
-                          <Stack>
-                            <Typography className="views">
-                              {product.productViews}
-                              <VisibilityIcon
-                                sx={{ fontSize: 20, marginLeft: "5px" }}
-                              />
-                            </Typography>
-                          </Stack>
-                        </Stack>
-                      </CardOverflow>
-                    </Card>
-                  );
-                })
-              ) : (
-                <Box className="no-data">New products are not available!</Box>
-              )}
-            </CssVarsProvider>
-          </Stack>
+          <div className="arrivals-grid">
+            {newFurnitures.length !== 0 ? (
+              newFurnitures.map((product: Product) => {
+                const imagePath = product.productImages?.[0]
+                  ? `${serverApi}/${product.productImages[0]}`
+                  : "/img/default.jpeg";
+
+                return (
+                  <article
+                    key={product._id}
+                    className="arrival-card"
+                    onClick={() => history.push(`/products/${product._id}`)}
+                  >
+                    <div className="arrival-media">
+                      <span className="arrival-badge">
+                        {product.productSize}
+                      </span>
+                      <img src={imagePath} alt={product.productName} />
+                    </div>
+
+                    <div className="arrival-body">
+                      <div className="arrival-meta">
+                        <span className="arrival-collection">
+                          {product.productCollection}
+                        </span>
+                        <span className="arrival-views">
+                          <VisibilityOutlinedIcon sx={{ fontSize: 15 }} />
+                          {product.productViews}
+                        </span>
+                      </div>
+                      <div className="arrival-footer">
+                        <h4>{product.productName}</h4>
+                        <span className="arrival-price">
+                          ${product.productPrice}
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })
+            ) : (
+              <Box className="no-data">New arrivals are not available yet.</Box>
+            )}
+          </div>
         </Stack>
       </Container>
-    </div>
+    </section>
   );
 }

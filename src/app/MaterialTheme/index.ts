@@ -2,29 +2,28 @@ import { createTheme } from '@mui/material/styles';
 import { common } from '@mui/material/colors';
 import shadow from './shadow';
 import typography from './typography';
-import { maxWidth } from '@mui/system';
 
 /**
- * LIGHT THEME (DEFAULT)
+ * FURNOVA ARCHITECTURAL LIGHT THEME
  */
 const light = {
 	palette: {
 		type: 'light',
 		background: {
-			default: '#f8f8ff',
+			default: '#F8F7F4',
 			paper: common.white,
 		},
 		primary: {
-			contrastText: '#d7b586',
-			main: '#343434',
+			contrastText: '#FFFFFF',
+			main: '#C86D51',
 		},
 		secondary: {
-			contrastText: '#343434',
-			main: '#d7b586',
+			contrastText: '#1E1E1E',
+			main: '#E8E1D5',
 		},
 		text: {
-			primary: '#343434',
-			secondary: '#d7b586',
+			primary: '#1E1E1E',
+			secondary: '#6B6862',
 			dark: common.black,
 		},
 	},
@@ -39,7 +38,12 @@ const light = {
 		MuiCssBaseline: {
 			styleOverrides: {
 				html: { height: '100%' },
-				body: { background: '#f4f6f8', height: '100%', minHeight: '100%' },
+				body: {
+					background: '#F8F7F4',
+					color: '#1E1E1E',
+					height: '100%',
+					minHeight: '100%',
+				},
 			},
 		},
 	},
@@ -47,7 +51,6 @@ const light = {
 	typography,
 };
 
-// A custom theme for this app
 let theme = createTheme(light);
 theme = createTheme(theme, {
 	components: {

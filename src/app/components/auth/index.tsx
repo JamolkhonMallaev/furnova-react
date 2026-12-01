@@ -20,20 +20,20 @@ const useStyles = makeStyles((theme) => ({
     justifyContent: "center",
   },
   paper: {
-    backgroundColor: theme.palette.background.paper,
-    border: "2px solid #000",
-    boxShadow: theme.shadows[5],
-    padding: theme.spacing(2, 2, 2),
+    backgroundColor: "#FFFFFF",
+    border: "1px solid #E5E2DC",
+    borderRadius: "20px",
+    boxShadow: "0 24px 60px rgba(30, 30, 30, 0.14)",
+    padding: theme.spacing(3),
   },
 }));
 
 const ModalImg = styled.img`
-  width: 62%;
-  height: 100%;
-  border-radius: 10px;
-  background: #000;
-  margin-top: 9px;
-  margin-left: 10px;
+  width: 55%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #e8e1d5;
 `;
 
 interface AuthenticationModalProps {
@@ -51,18 +51,9 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   const [memberPassword, setMemberPassword] = useState<string>("");
   const { setAuthMember } = useGlobals();
 
-  /** HANDLERS **/
-  const handleUsername = (e: T) => {
-    setMemberNick(e.target.value);
-  };
-
-  const handlePhone = (e: T) => {
-    setMemberPhone(e.target.value);
-  };
-
-  const handlePassword = (e: T) => {
-    setMemberPassword(e.target.value);
-  };
+  const handleUsername = (e: T) => setMemberNick(e.target.value);
+  const handlePhone = (e: T) => setMemberPhone(e.target.value);
+  const handlePassword = (e: T) => setMemberPassword(e.target.value);
 
   const handlePasswordKeyDown = (e: T) => {
     if (e.key === "Enter" && signupOpen) {
@@ -79,9 +70,9 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       if (!isFulfill) throw new Error(Messages.error3);
 
       const signupInput: MemberInput = {
-        memberNick: memberNick,
-        memberPhone: memberPhone,
-        memberPassword: memberPassword,
+        memberNick,
+        memberPhone,
+        memberPassword,
       };
 
       const member = new MemberService();
@@ -102,8 +93,8 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       if (!isFulfill) throw new Error(Messages.error3);
 
       const loginInput: LoginInput = {
-        memberNick: memberNick,
-        memberPassword: memberPassword,
+        memberNick,
+        memberPassword,
       };
 
       const member = new MemberService();
@@ -121,16 +112,13 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   return (
     <div>
       <Modal
-        aria-labelledby="transition-modal-title"
-        aria-describedby="transition-modal-description"
+        aria-labelledby="signup-modal-title"
         className={classes.modal}
         open={signupOpen}
         onClose={handleSignupClose}
         closeAfterTransition
         BackdropComponent={Backdrop}
-        BackdropProps={{
-          timeout: 500,
-        }}
+        BackdropProps={{ timeout: 500 }}
       >
         <Fade in={signupOpen}>
           <Stack
@@ -138,38 +126,45 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
             direction={"row"}
             sx={{ width: "800px" }}
           >
-            <ModalImg src={"/img/auth.webp"} alt="camera" />
-            <Stack sx={{ marginLeft: "69px", alignItems: "center" }}>
-              <h2>Signup Form</h2>
+            <ModalImg
+              src={
+                "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85"
+              }
+              alt="FURNOVA Showroom"
+            />
+            <Stack sx={{ marginLeft: "40px", justifyContent: "center", alignItems: "center", flex: 1 }}>
+              <h2 style={{ fontFamily: "'Cormorant Garamond', serif", marginBottom: "12px" }}>
+                Join FURNOVA
+              </h2>
               <TextField
+                fullWidth
                 sx={{ marginTop: "7px" }}
-                id="outlined-basic"
-                label="username"
+                label="Username"
                 variant="outlined"
                 onChange={handleUsername}
               />
               <TextField
-                sx={{ my: "17px" }}
-                id="outlined-basic"
-                label="phone number"
+                fullWidth
+                sx={{ my: "15px" }}
+                label="Phone Number"
                 variant="outlined"
                 onChange={handlePhone}
               />
               <TextField
-                id="outlined-basic"
-                label="password"
+                fullWidth
+                label="Password"
+                type="password"
                 variant="outlined"
                 onChange={handlePassword}
                 onKeyDown={handlePasswordKeyDown}
               />
               <Fab
-                sx={{ marginTop: "30px", width: "120px" }}
+                sx={{ marginTop: "24px", width: "160px", backgroundColor: "#C86D51", color: "#fff" }}
                 variant="extended"
-                color="primary"
                 onClick={handleSignupRequest}
               >
                 <LoginIcon sx={{ mr: 1 }} />
-                Signup
+                Create Account
               </Fab>
             </Stack>
           </Stack>
@@ -177,55 +172,59 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       </Modal>
 
       <Modal
-        aria-labelledby="transition-modal-title"
-        aria-describedby="transition-modal-description"
+        aria-labelledby="login-modal-title"
         className={classes.modal}
         open={loginOpen}
         onClose={handleLoginClose}
         closeAfterTransition
         BackdropComponent={Backdrop}
-        BackdropProps={{
-          timeout: 500,
-        }}
+        BackdropProps={{ timeout: 500 }}
       >
         <Fade in={loginOpen}>
           <Stack
             className={classes.paper}
             direction={"row"}
-            sx={{ width: "700px" }}
+            sx={{ width: "740px" }}
           >
-            <ModalImg src={"/img/auth.webp"} alt="camera" />
+            <ModalImg
+              src={
+                "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85"
+              }
+              alt="FURNOVA Lounge"
+            />
             <Stack
               sx={{
-                marginLeft: "65px",
-                marginTop: "25px",
+                marginLeft: "40px",
+                justifyContent: "center",
                 alignItems: "center",
+                flex: 1,
               }}
             >
-              <h2>Login Form</h2>
+              <h2 style={{ fontFamily: "'Cormorant Garamond', serif", marginBottom: "12px" }}>
+                Client Sign In
+              </h2>
               <TextField
-                id="outlined-basic"
-                label="username"
+                fullWidth
+                label="Username"
                 variant="outlined"
                 sx={{ my: "10px" }}
                 onChange={handleUsername}
               />
               <TextField
-                id={"outlined-basic"}
-                label={"password"}
-                variant={"outlined"}
-                type={"password"}
+                fullWidth
+                label="Password"
+                variant="outlined"
+                type="password"
                 onChange={handlePassword}
                 onKeyDown={handlePasswordKeyDown}
               />
               <Fab
-                sx={{ marginTop: "27px", width: "120px" }}
+                sx={{ marginTop: "24px", width: "150px", backgroundColor: "#C86D51", color: "#fff" }}
                 variant={"extended"}
-                color={"primary"}
                 onClick={handleLoginRequest}
               >
                 <LoginIcon sx={{ mr: 1 }} />
-                Login
+                Sign In
               </Fab>
             </Stack>
           </Stack>

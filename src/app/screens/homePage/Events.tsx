@@ -1,85 +1,85 @@
-import { Box, Stack } from "@mui/material";
-import { Swiper, SwiperSlide } from "swiper/react";
+import React from "react";
+import { Box, Container, Stack } from "@mui/material";
+import { Swiper, SwiperSlide } from "swiper/react"; // @ts-ignore
 import SwiperCore, { Autoplay, Navigation, Pagination } from "swiper";
+import EventOutlinedIcon from "@mui/icons-material/EventOutlined";
+import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import { plans } from "../../../lib/data/plans";
 
 SwiperCore.use([Autoplay, Navigation, Pagination]);
 
 export default function Events() {
   return (
-    <div className={"events-frame"}>
-      <Stack className={"events-main"}>
-        <Box className={"events-text"}>
-          <span className={"category-title"}>Events</span>
-        </Box>
+    <section className="events-frame">
+      <Container>
+        <Stack className="events-main">
+          <div className="section-header-centered">
+            <span className="section-eyebrow">EXHIBITIONS &amp; PREVIEWS</span>
+            <Box className="category-title">Showroom Events</Box>
+          </div>
 
-        <Swiper
-          className={"events-info swiper-wrapper"}
-          slidesPerView={"auto"}
-          centeredSlides={true}
-          spaceBetween={30}
-          navigation={{
-            nextEl: ".swiper-button-next",
-            prevEl: ".swiper-button-prev",
-          }}
-          pagination={{
-            el: ".swiper-pagination",
-            clickable: true,
-          }}
-          autoplay={{
-            delay: 2000,
-            disableOnInteraction: true,
-          }}
-        >
-          {plans.map((value, number) => {
-            return (
-              <SwiperSlide key={number} className={"events-info-frame"}>
-                <div className={"events-img"}>
-                  <img src={value.img} className={"events-img"} />
-                </div>
-                <Box className={"events-desc"}>
-                  <Box className={"events-bott"}>
-                    <Box className={"bott-left"}>
-                      <div className={"event-title-speaker"}>
-                        <strong>{value.title}</strong>
-                        <div className={"event-organizator"}>
-                          <img src={"/icons/speaker.svg"} />
-                          <p className={"spec-text-author"}>{value.author}</p>
-                        </div>
-                      </div>
-
-                      <p className={"text-desc"}> {value.desc} </p>
-
-                      <div className={"bott-info"}>
-                        <div className={"bott-info-main"}>
-                          <img src={"/icons/calendar.svg"} />
-                          {value.date}
-                        </div>
-                        <div className={"bott-info-main"}>
-                          <img src={"/icons/location.svg"} />
-                          {value.location}
-                        </div>
-                      </div>
-                    </Box>
-                  </Box>
+          <Swiper
+            className="events-info swiper-wrapper"
+            slidesPerView={"auto"}
+            centeredSlides={true}
+            spaceBetween={28}
+            navigation={{
+              nextEl: ".swiper-button-next",
+              prevEl: ".swiper-button-prev",
+            }}
+            pagination={{
+              el: ".swiper-pagination",
+              clickable: true,
+            }}
+            autoplay={{
+              delay: 3500,
+              disableOnInteraction: true,
+            }}
+          >
+            {plans.map((value, index) => (
+              <SwiperSlide key={index} className="events-info-frame">
+                <img src={value.img} alt={value.title} className="events-img" />
+                <Box className="events-desc">
+                  <div className="event-header-line">
+                    <strong>{value.title}</strong>
+                    <span className="event-author">
+                      <PersonOutlineIcon sx={{ fontSize: 15 }} />
+                      {value.author}
+                    </span>
+                  </div>
+                  <p className="text-desc">{value.desc}</p>
+                  <div className="bott-info">
+                    <span className="bott-info-main">
+                      <EventOutlinedIcon sx={{ fontSize: 15 }} />
+                      {value.date}
+                    </span>
+                    <span className="bott-info-main">
+                      <PlaceOutlinedIcon sx={{ fontSize: 15 }} />
+                      {value.location}
+                    </span>
+                  </div>
                 </Box>
               </SwiperSlide>
-            );
-          })}
-        </Swiper>
-        <Box className={"prev-next-frame"}>
-          <img
-            src={"/icons/arrow-right.svg"}
-            className={"swiper-button-prev"}
-          />
-          <div className={"dot-frame-pagination swiper-pagination"}></div>
-          <img
-            src={"/icons/arrow-right.svg"}
-            className={"swiper-button-next"}
-            style={{ transform: "rotate(-180deg)" }}
-          />
-        </Box>
-      </Stack>
-    </div>
+            ))}
+          </Swiper>
+
+          <Box className="prev-next-frame">
+            <img
+              src="/icons/arrow-right.svg"
+              alt="Previous"
+              className="swiper-button-prev"
+            />
+            <div className="dot-frame-pagination swiper-pagination" />
+            <img
+              src="/icons/arrow-right.svg"
+              alt="Next"
+              className="swiper-button-next"
+              style={{ transform: "rotate(-180deg)" }}
+            />
+          </Box>
+        </Stack>
+      </Container>
+    </section>
   );
 }

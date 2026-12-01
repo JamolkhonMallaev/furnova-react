@@ -20,7 +20,6 @@ import { serverApi } from "../../../lib/config";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
 
-// REDUX SLICE & SELECTOR
 const actionDispatch = (dispatch: Dispatch) => ({
   setProducts: (data: Product[]) => dispatch(setProducts(data)),
 });
@@ -40,7 +39,7 @@ export default function Products(props: ProductsProps) {
     page: 1,
     limit: 8,
     order: "createdAt",
-    productCollection: ProductCollection.DISH,
+    productCollection: ProductCollection.SOFA,
     search: "",
   });
   const [searchText, setSearchText] = useState<string>("");
@@ -61,7 +60,6 @@ export default function Products(props: ProductsProps) {
     }
   }, [searchText]);
 
-  // Handlers
   const searchCollectionHandler = (collection: ProductCollection) => {
     productSearch.page = 1;
     productSearch.productCollection = collection;
@@ -84,7 +82,7 @@ export default function Products(props: ProductsProps) {
     setProductSearch({ ...productSearch });
   };
 
-  const chooseDIshHandler = (id: string) => {
+  const chooseFurnitureHandler = (id: string) => {
     history.push(`/products/${id}`);
   };
 
@@ -94,13 +92,13 @@ export default function Products(props: ProductsProps) {
         <Stack flexDirection={"column"} alignItems={"center"}>
           <Stack className={"avatar-big-box"}>
             <Stack className={"top-text"}>
-              <p>Bumarak Restaurant</p>
+              <p>FURNOVA Collection</p>
               <Stack className={"single-search-big-box"}>
                 <input
                   type={"search"}
                   className={"single-search-input"}
                   name={"singleResearch"}
-                  placeholder={"Type here"}
+                  placeholder={"Search furniture..."}
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
                   onKeyDown={(e) => {
@@ -129,7 +127,7 @@ export default function Products(props: ProductsProps) {
                 }
                 onClick={() => searchOrderHandler("createdAt")}
               >
-                New
+                Newest
               </Button>
               <Button
                 variant={"contained"}
@@ -153,7 +151,7 @@ export default function Products(props: ProductsProps) {
                 }
                 onClick={() => searchOrderHandler("productViews")}
               >
-                Views
+                Popular
               </Button>
             </Stack>
           </Stack>
@@ -172,60 +170,60 @@ export default function Products(props: ProductsProps) {
                     searchCollectionHandler(ProductCollection.OTHER)
                   }
                 >
-                  Other
+                  Decor
                 </Button>
                 <Button
                   variant={"contained"}
                   color={
                     productSearch.productCollection ===
-                    ProductCollection.DESSERT
+                    ProductCollection.LIGHTING
                       ? "primary"
                       : "secondary"
                   }
                   onClick={() =>
-                    searchCollectionHandler(ProductCollection.DESSERT)
+                    searchCollectionHandler(ProductCollection.LIGHTING)
                   }
                 >
-                  Dessert
+                  Lighting
                 </Button>
                 <Button
                   variant={"contained"}
                   color={
-                    productSearch.productCollection === ProductCollection.DRINK
+                    productSearch.productCollection === ProductCollection.TABLE
                       ? "primary"
                       : "secondary"
                   }
                   onClick={() =>
-                    searchCollectionHandler(ProductCollection.DESSERT)
+                    searchCollectionHandler(ProductCollection.TABLE)
                   }
                 >
-                  Drink
+                  Tables
                 </Button>
                 <Button
                   variant={"contained"}
                   color={
-                    productSearch.productCollection === ProductCollection.SALAD
+                    productSearch.productCollection === ProductCollection.CHAIR
                       ? "primary"
                       : "secondary"
                   }
                   onClick={() =>
-                    searchCollectionHandler(ProductCollection.SALAD)
+                    searchCollectionHandler(ProductCollection.CHAIR)
                   }
                 >
-                  Salad
+                  Chairs
                 </Button>
                 <Button
                   variant={"contained"}
                   color={
-                    productSearch.productCollection === ProductCollection.DISH
+                    productSearch.productCollection === ProductCollection.SOFA
                       ? "primary"
                       : "secondary"
                   }
                   onClick={() =>
-                    searchCollectionHandler(ProductCollection.DISH)
+                    searchCollectionHandler(ProductCollection.SOFA)
                   }
                 >
-                  Dish
+                  Sofas
                 </Button>
               </div>
             </Stack>
@@ -234,21 +232,17 @@ export default function Products(props: ProductsProps) {
               {products.length !== 0 ? (
                 products.map((product: Product) => {
                   const imagePath = `${serverApi}/${product.productImages[0]}`;
-                  const sizeVolume =
-                    product.productCollection === ProductCollection.DRINK
-                      ? product.productVolume + "litre "
-                      : product.productSize + " size";
                   return (
                     <Stack
                       key={product._id}
                       className={"product-card"}
-                      onClick={() => chooseDIshHandler(product._id)}
+                      onClick={() => chooseFurnitureHandler(product._id)}
                     >
                       <Stack
                         className={"product-img"}
                         sx={{ backgroundImage: `url(${imagePath})` }}
                       >
-                        <div className={"product-sale"}>{sizeVolume}</div>
+                        <div className={"product-sale"}>{product.productSize}</div>
                         <Button
                           className={"shop-btn"}
                           onClick={(e) => {
@@ -264,13 +258,14 @@ export default function Products(props: ProductsProps) {
                         >
                           <img
                             src={"/icons/shopping-cart.svg"}
+                            alt="Add to cart"
                             style={{ display: "flex" }}
                           />
                         </Button>
                         <Button className={"view-btn"} sx={{ right: "36px" }}>
                           <Badge
                             badgeContent={product.productViews}
-                            color="secondary"
+                            color="primary"
                           >
                             <RemoveRedEyeIcon
                               sx={{
@@ -286,7 +281,7 @@ export default function Products(props: ProductsProps) {
                           {product.productName}
                         </span>
                         <div className={"product-desc"}>
-                          <MonetizationOnIcon />
+                          <MonetizationOnIcon sx={{ mr: "4px", fontSize: 20 }} />
                           {product.productPrice}
                         </div>
                       </Box>
@@ -294,7 +289,7 @@ export default function Products(props: ProductsProps) {
                   );
                 })
               ) : (
-                <Box className="no-data">Products are not available!</Box>
+                <Box className="no-data">No pieces found in this collection.</Box>
               )}
             </Stack>
           </Stack>
@@ -314,7 +309,7 @@ export default function Products(props: ProductsProps) {
                     next: ArrowForwardIcon,
                   }}
                   {...item}
-                  color={"secondary"}
+                  color={"primary"}
                 />
               )}
               onChange={paginationHandler}
@@ -325,19 +320,31 @@ export default function Products(props: ProductsProps) {
 
       <div className={"brands-logo"}>
         <Container className={"family-brands"}>
-          <Box className={"category-title"}>Our Family Brands</Box>
+          <Box className={"category-title"}>Partner Ateliers & Studios</Box>
           <Stack className={"brand-list"}>
             <Box className={"review-box"}>
-              <img src={"/img/gurme.webp"} />
+              <img
+                src={"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80"}
+                alt="Nordic Form"
+              />
             </Box>
             <Box className={"review-box"}>
-              <img src={"/img/seafood.webp"} />
+              <img
+                src={"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80"}
+                alt="Atelier Kyoto"
+              />
             </Box>
             <Box className={"review-box"}>
-              <img src={"/img/doner.webp"} />
+              <img
+                src={"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80"}
+                alt="Casa Milano"
+              />
             </Box>
             <Box className={"review-box"}>
-              <img src={"/img/sweets.webp"} />
+              <img
+                src={"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80"}
+                alt="Studio Oslo"
+              />
             </Box>
           </Stack>
         </Container>
@@ -346,12 +353,13 @@ export default function Products(props: ProductsProps) {
       <div className={"address"}>
         <Container>
           <Stack className={"address-area"}>
-            <Box className={"title"}>Our address</Box>
+            <Box className={"title"}>Flagship Showroom Location</Box>
             <iframe
-              style={{ marginTop: "60px" }}
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96326.03685561026!2d28.92022666528895!3d41.02112846139867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab82bea99445f%3A0x6ed7f4baceb4476c!2sMaiden&#39;s%20Tower!5e0!3m2!1sen!2skr!4v1757106097524!5m2!1sen!2skr"
-              width="1320"
-              height="500"
+              title="FURNOVA Seoul Flagship"
+              style={{ marginTop: "48px", border: 0, borderRadius: "16px" }}
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3163.896245324234!2d126.993645!3d37.534532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca24903152c3f%3A0x60260d1f3a6d5d62!2sItaewon-ro%2C%20Yongsan-gu%2C%20Seoul!5e0!3m2!1sen!2skr!4v1757106097524!5m2!1sen!2skr"
+              width="100%"
+              height="460"
               referrerPolicy="no-referrer-when-downgrade"
             ></iframe>
           </Stack>

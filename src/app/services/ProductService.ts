@@ -29,7 +29,6 @@ class ProductService {
     try {
       const url = `${this.path}/product/${productId}`;
       const result = await axios.get(url, { withCredentials: true });
-      // @ts-ignore
       return result.data;
     } catch (err) {
       console.error("Error, getProduct");

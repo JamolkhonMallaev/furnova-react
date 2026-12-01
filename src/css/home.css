@@ -1,18 +1,85 @@
 .homepage {
   width: 100%;
-  height: auto;
+  background: #f8f7f4;
+  color: #1e1e1e;
 }
 
-/** STATISTICS **/
+/* SHARED SECTION HEADERS */
+.section-eyebrow {
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c86d51;
+  margin-bottom: 8px;
+}
 
+.homepage .category-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #1e1e1e;
+}
+
+.section-header-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 36px;
+}
+
+.section-header-centered {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid #d8d3c8;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e1e1e;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.section-view-all:hover {
+  background: #1e1e1e;
+  border-color: #1e1e1e;
+  color: #ffffff;
+}
+
+.homepage .no-data {
+  grid-column: 1 / -1;
+  padding: 64px 20px;
+  text-align: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  color: #6b6862;
+  background: #ffffff;
+  border: 1px dashed #dcd7cd;
+  border-radius: 16px;
+}
+
+/* 1. STATISTICS STRIP */
 .homepage .static-frame {
   width: 100%;
-  height: 236px;
-  background: #343434;
+  padding: 44px 0;
+  background: #1e1e1e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .homepage .static-frame .info {
-  height: 100%;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -20,474 +87,532 @@
 }
 
 .homepage .static-frame .info .static-box {
-  width: 200px;
-  height: 116px;
+  width: 220px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 }
 
 .homepage .static-frame .info .static-box .static-num {
-  text-align: center;
-  font-family: "Poppins";
-  font-size: 54px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 80px;
-  color: #d7b686;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
 }
 
 .homepage .static-frame .info .static-box .static-text {
-  text-align: center;
-  font-family: "Poppins";
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 30px;
-  color: #d7b586;
-}
-
-/** POPULAR DISHES **/
-
-.homepage .popular-dishes-frame {
-  width: 100%;
-  height: 580px;
-  display: flex;
-  background: #f8f8ff;
-}
-
-.homepage .popular-dishes-frame .popular-section {
-  margin-top: 45px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.homepage .popular-dishes-frame .popular-section .category-title {
-  text-align: center;
-  font-family: "Roboto Serif";
-  font-size: 36px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-  letter-spacing: 1.44px;
-  color: #000;
-}
-
-.homepage .popular-dishes-frame .popular-section .cards-frame {
-  width: 100%;
-  margin-top: 43px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.homepage .popular-dishes-frame .cards-frame .card {
-  min-height: 430px;
-  min-width: 300px;
-  cursor: pointer;
-}
-
-.homepage .popular-dishes-frame .cards-frame .card .card-cover {
-  background: linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.4),
-      rgba(0, 0, 0, 0) 200px
-    ),
-    linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0) 300px);
-}
-
-.homepage .popular-dishes-frame .no-data {
-  width: 100%;
-  height: 300px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-transform: capitalize;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-/** NEW PRODUCTS **/
-
-.homepage .new-products-frame {
-  width: 100%;
-  height: 605px;
-  background: #f8f8ff;
-  display: flex;
-}
-
-.homepage .main {
-  margin-top: 45px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.homepage .new-products-frame .category-title {
-  font-family: "Dancing Script";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 36px;
-  line-height: 43px;
-}
-
-.homepage .new-products-frame .main .cards-frame {
-  width: 100%;
-  margin: 47px 2px 2px 2px;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.homepage .new-products-frame .main .card {
-  height: 335px;
-  width: 290px;
-  cursor: pointer;
-}
-
-.homepage .new-products-frame .product-sale {
-  position: absolute;
   margin-top: 10px;
-  z-index: 100;
-  width: 90px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ff9200;
-  box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.1);
-  border-radius: 25px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 12px;
-  line-height: 21px;
-  color: #f8f8ff;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c86d51;
 }
 
-.homepage .new-products-frame .product-detail {
-  width: auto;
-  height: 49%;
-  display: flex;
-  justify-content: center;
-  margin-top: -12px;
-  border-top: 1px solid;
-  border-color: #f8f8ff;
-  background-color: #fafbfb;
+/* 2. SIGNATURE PIECES (POPULAR) */
+.homepage .popular-dishes-frame {
+  padding: 88px 0 44px;
 }
 
-.homepage .new-products-frame .product-detail .info {
+.signature-grid {
   width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.signature-card {
+  position: relative;
+  height: 420px;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #e8e1d5;
+  box-shadow: 0 14px 34px rgba(30, 30, 30, 0.06);
+}
+
+.signature-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.signature-card:hover .signature-card-img {
+  transform: scale(1.06);
+}
+
+.signature-card-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 18, 16, 0.14) 0%,
+    rgba(20, 18, 16, 0.1) 45%,
+    rgba(20, 18, 16, 0.86) 100%
+  );
+}
+
+.signature-card-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  z-index: 2;
 }
 
-.homepage .new-products-frame .product-detail .title {
-  width: 65px;
-  font-weight: 500;
+.signature-tag {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1e1e1e;
 }
 
-.homepage .new-products-frame .product-detail .price {
-  margin-left: 10px;
-  width: 20px;
-  font-weight: 500;
-}
-
-.homepage .new-products-frame .product-detail .divider {
-  margin: 0 10px 0 10px;
-  width: 2px;
-  background-color: #d9d9d9;
-}
-
-.homepage .new-products-frame .product-detail .views {
-  display: flex;
+.signature-views {
+  display: inline-flex;
   align-items: center;
-  font-weight: 500;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(30, 30, 30, 0.62);
+  backdrop-filter: blur(6px);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
 }
 
-.homepage .new-products-frame .no-data {
-  width: 100%;
-  height: 300px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-transform: capitalize;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 34px;
-  color: #e3c08d;
+.signature-card-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 22px;
+  z-index: 2;
 }
 
-/** ADVERTISEMENT **/
-
-.homepage .ads-restaurant-frame {
-  width: 100%;
-  height: 693px;
+.signature-title-row {
   display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.signature-title-row h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.signature-price {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #e8e1d5;
+}
+
+.signature-card-bottom p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  transform: perspective(0px);
-  box-shadow: -3px 0px 20px 14px #34343480;
+}
+
+/* 3. NEW ARRIVALS */
+.homepage .new-products-frame {
+  padding: 64px 0 92px;
+}
+
+.arrivals-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.arrival-card {
+  background: #ffffff;
+  border: 1px solid #eae6df;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.arrival-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(30, 30, 30, 0.08);
+}
+
+.arrival-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #f1ede6;
+  overflow: hidden;
+}
+
+.arrival-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.arrival-card:hover .arrival-media img {
+  transform: scale(1.04);
+}
+
+.arrival-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #1e1e1e;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.arrival-body {
+  padding: 18px 20px;
+}
+
+.arrival-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.arrival-collection {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8c877e;
+}
+
+.arrival-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: #8c877e;
+}
+
+.arrival-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.arrival-footer h4 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e1e1e;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arrival-price {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #c86d51;
+}
+
+/* 4. FULL-WIDTH ATELIER VIDEO SECTION */
+.homepage .ads-restaurant-frame {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  overflow: hidden;
+  background: #141312;
 }
 
 .homepage .ads-restaurant-frame .ads-video {
   width: 100%;
-  background: #0c0e12;
-  display: flex;
-  box-shadow: 0px -8px 90px rgb(215 215 255);
-  transform: scale(1.5);
-  overflow: hidden;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-/** ACTIVE USERS **/
+.ads-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 19, 18, 0.76) 0%,
+    rgba(20, 19, 18, 0.28) 60%,
+    rgba(20, 19, 18, 0.15) 100%
+  );
+  display: flex;
+  align-items: center;
+}
 
+.ads-caption-box {
+  max-width: 520px;
+}
+
+.ads-kicker {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #e8e1d5;
+  margin-bottom: 16px;
+}
+
+.ads-caption-box h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #ffffff;
+  margin: 0 0 14px;
+}
+
+.ads-caption-box p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+/* 5. FEATURED COLLECTORS (ACTIVE USERS) */
 .homepage .active-users-frame {
+  padding: 88px 0 44px;
+}
+
+.collectors-grid {
   width: 100%;
-  height: 550px;
-  background: #f8f8ff;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
 }
 
-.homepage .active-users-frame .main {
-  padding-top: 60px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.homepage .active-users-frame .category-title {
-  font-family: "Dancing Script";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 36px;
-  line-height: 43px;
-}
-
-.homepage .cards-frame {
-  width: 100%;
-  margin-top: 20px;
-  flex-direction: row;
-}
-
-.homepage .cards-frame .card {
-  margin: 5px;
-  min-height: 305px;
-  min-width: 305px;
-  cursor: pointer;
-}
-
-.homepage .cards-frame .member-nickname {
-  font-size: medium;
+.collector-card {
+  background: #ffffff;
+  border: 1px solid #eae6df;
+  border-radius: 16px;
+  padding: 16px;
   text-align: center;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.homepage .cards-frame .no-data {
+.collector-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(30, 30, 30, 0.06);
+}
+
+.collector-avatar-wrap {
   width: 100%;
-  height: 300px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-transform: capitalize;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 34px;
-  color: #e3c08d;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f1ede6;
+  margin-bottom: 14px;
 }
 
-/** EVENTS **/
-
-.homepage .events-frame {
+.collector-avatar-wrap img {
   width: 100%;
-  height: 745px;
-  background: #f8f8ff;
-  display: flex;
+  height: 100%;
+  object-fit: cover;
 }
 
-.homepage .events-frame .category-title {
-  font-family: "Dancing Script";
-  font-style: normal;
+.collector-info h4 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
   font-weight: 700;
-  font-size: 36px;
-  line-height: 43px;
-  padding-top: 20px;
+  color: #1e1e1e;
+  margin: 0 0 4px;
+}
+
+.collector-info span {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: #8c877e;
+}
+
+/* 6. SHOWROOM EVENTS CAROUSEL */
+.homepage .events-frame {
+  padding: 64px 0 96px;
 }
 
 .homepage .events-frame .events-main {
-  position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
 }
 
-.homepage .events-frame .events-main .events-text {
-  width: auto;
-  height: 70px;
-  margin-bottom: 40px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.homepage .events-frame .events-main .prev-next-frame {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 250px;
-  margin: 40px 0 40px 0;
-  height: 25px;
-}
-
-.homepage .events-frame .dot-frame-pagination {
-  position: relative;
-  width: auto;
-  display: flex;
-}
-
-.homepage .events-frame .events-main .events-info {
+.homepage .events-frame .events-info {
   width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+  height: 420px;
 }
 
-.homepage .events-frame .events-info .events-info-frame {
+.homepage .events-frame .events-info-frame {
   position: relative;
-  width: 500px;
+  width: 480px;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  border-radius: 18px;
+  overflow: hidden;
 }
 
 .homepage .events-frame .events-img {
   width: 100%;
   height: 100%;
-  display: flex;
-  border-radius: 10px;
-  background-size: cover;
+  object-fit: cover;
 }
 
 .homepage .events-frame .events-desc {
   position: absolute;
-  margin-bottom: 7px;
-  padding: 10px;
-  display: flex;
-  width: 90%;
-  height: auto;
-  bottom: 5px;
-  background: #f8f8ff;
-  box-shadow: 0px 40px 30px rgba(25, 25, 46, 0.04);
-  border-radius: 8px;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(20, 20, 20, 0.12);
 }
 
-.homepage .events-frame .events-desc .events-bott {
-  width: 97%;
-  height: auto;
+.event-header-line {
   display: flex;
-  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.event-header-line strong {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #1e1e1e;
+}
+
+.event-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c86d51;
+}
+
+.homepage .events-frame .text-desc {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5c5953;
+  margin: 0 0 10px;
+}
+
+.homepage .events-frame .bott-info {
+  display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.homepage .events-frame .events-desc .events-bott .bott-left {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+.homepage .events-frame .bott-info-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b6862;
 }
 
-.homepage .events-frame .bott-left .event-title-speaker {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.homepage .events-frame .event-title-speaker .event-organizator {
+.homepage .events-frame .prev-next-frame {
   display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 32px;
 }
 
-.homepage .events-frame .event-title-speaker .event-organizator img {
-  width: 20px;
-  margin-right: 10px;
-}
-
-.homepage .events-frame .event-organizator .spec-text-author {
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  line-height: 34px;
-  color: #140342;
-}
-
-.homepage .events-frame .bott-left .text-desc {
-  margin-top: 10px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 17px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.homepage .events-frame .bott-left .bott-info {
-  margin-top: 10px;
-  display: flex;
-  justify-content: flex-end;
-  flex-direction: row;
-  width: 100%;
-  height: 16px;
-}
-
-.homepage .events-frame .bott-info .bott-info-main {
-  margin-left: 10px;
-  display: flex;
-  justify-content: space-between;
-  flex-direction: row;
-  width: auto;
-  height: 100%;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 16px;
-  color: #4f547b;
-}
-
-.homepage .events-frame .bott-info .bott-info-main img {
-  margin-right: 10px;
-}
-
-.homepage .events-frame .swiper-wrapper {
-  display: flex;
-  flex-direction: row;
+.homepage .events-frame .swiper-button-prev,
+.homepage .events-frame .swiper-button-next {
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
 }
 
 .homepage .events-frame .swiper-pagination-bullet {
-  margin-right: 5px;
   width: 8px;
   height: 8px;
-  text-align: center;
+  background: #cfcbc2;
   opacity: 1;
-  background: #f8f8ff;
+  margin: 0 4px;
   border-radius: 50%;
 }
 
 .homepage .events-frame .swiper-pagination-bullet-active {
-  background: #343434;
-  border-radius: 50%;
+  background: #c86d51;
+  width: 20px;
+  border-radius: 999px;
+}
+
+@media (max-width: 1024px) {
+  .signature-grid,
+  .arrivals-grid,
+  .collectors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .signature-grid,
+  .arrivals-grid,
+  .collectors-grid {
+    grid-template-columns: 1fr;
+  }
+  .homepage .static-frame .info {
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+  }
 }

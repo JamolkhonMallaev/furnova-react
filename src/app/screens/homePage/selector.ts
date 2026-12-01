@@ -2,17 +2,17 @@ import { createSelector } from "reselect";
 import { AppRootState } from "../../../lib/types/screen";
 
 const selectHomePage = (state: AppRootState) => state.homePage;
-export const retrievePopularDishes = createSelector(
+export const retrieveAdmiredFurnitures = createSelector(
   selectHomePage,
-  (HomePage) => HomePage.popularDishes,
+  (HomePage) => HomePage.admiredFurnitures,
 );
 
-export const retrieveNewDishes = createSelector(
+export const retrieveNewFurnitures = createSelector(
   selectHomePage,
-  (HomePage) => HomePage.newDishes,
+  (HomePage) => HomePage.newFurnitures,
 );
 
 export const retrieveTopUsers = createSelector(
   selectHomePage,
   (HomePage) => HomePage.topUsers,
-); 
+);

@@ -35,7 +35,6 @@ export default function OtherNavbar(props: OtherNavbarProps) {
     onDelete,
     onDeleteAll,
     onRemove,
-    setSignupOpen,
     setLoginOpen,
     anchorEl,
     handleLogoutClick,
@@ -43,13 +42,21 @@ export default function OtherNavbar(props: OtherNavbarProps) {
     handleLogoutRequest,
   } = props;
   const { authMember } = useGlobals();
+
   return (
     <div className="other-navbar">
       <Container className="navbar-container">
         <Stack className="menu">
           <Box>
-            <NavLink to="/">
-              <img className="brand-logo" src="/icons/burak.svg" />
+            <NavLink to="/" className="furnova-brand-link">
+              <img
+                className="brand-icon"
+                src="/img/favicon.png"
+                alt="FURNOVA Icon"
+              />
+              <span className="brand-wordmark">
+                FURNOVA<span className="brand-dot">.</span>
+              </span>
             </NavLink>
           </Box>
           <Stack className="links">
@@ -58,7 +65,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             </Box>
             <Box className={"hover-line"}>
               <NavLink to="/products" activeClassName={"underline"}>
-                Products
+                Collection
               </NavLink>
             </Box>
             {authMember ? (
@@ -77,11 +84,10 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             ) : null}
             <Box className={"hover-line"}>
               <NavLink to="/help" activeClassName={"underline"}>
-                Help
+                Concierge
               </NavLink>
             </Box>
 
-            {/* BUSKET */}
             <Basket
               cartItems={cartItems}
               onAdd={onAdd}
@@ -108,6 +114,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                     ? `${serverApi}/${authMember?.memberImage}`
                     : "/icons/default-user.svg"
                 }
+                alt="User"
                 aria-haspopup={"true"}
                 onClick={handleLogoutClick}
               />
@@ -123,14 +130,8 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                 elevation: 0,
                 sx: {
                   overflow: "visible",
-                  filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
+                  filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.18))",
                   mt: 1.5,
-                  "& .MuiAvatar-root": {
-                    width: 32,
-                    height: 32,
-                    ml: -0.5,
-                    mr: 1,
-                  },
                   "&:before": {
                     content: '""',
                     display: "block",
@@ -150,7 +151,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             >
               <MenuItem onClick={handleLogoutRequest}>
                 <ListItemIcon>
-                  <Logout fontSize="small" style={{ color: "blue" }} />
+                  <Logout fontSize="small" style={{ color: "#C86D51" }} />
                 </ListItemIcon>
                 Logout
               </MenuItem>

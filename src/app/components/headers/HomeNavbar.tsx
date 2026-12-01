@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { CartItem } from "../../../lib/types/search";
 import { useGlobals } from "../../hooks/useGlobals";
 import { serverApi } from "../../../lib/config";
@@ -45,26 +45,31 @@ export default function HomeNavbar(props: HomeNavbarProps) {
   } = props;
   const { authMember } = useGlobals();
 
-  /** HANDLERS */
-
   return (
     <div className="home-navbar">
       <Container className="navbar-container">
         <Stack className="menu">
           <Box>
-            <NavLink to="/">
-              <img className="brand-logo" src="/icons/burak.svg" />
+            <NavLink to="/" className="furnova-brand-link">
+              <img
+                className="brand-icon"
+                src="/img/favicon.png"
+                alt="FURNOVA Icon"
+              />
+              <span className="brand-wordmark">
+                FURNOVA<span className="brand-dot">.</span>
+              </span>
             </NavLink>
           </Box>
           <Stack className="links">
             <Box className={"hover-line"}>
-              <NavLink to="/" activeClassName={"underline"}>
+              <NavLink to="/" exact activeClassName={"underline"}>
                 Home
               </NavLink>
             </Box>
             <Box className={"hover-line"}>
               <NavLink to="/products" activeClassName={"underline"}>
-                Products
+                Collection
               </NavLink>
             </Box>
             {authMember ? (
@@ -83,11 +88,10 @@ export default function HomeNavbar(props: HomeNavbarProps) {
             ) : null}
             <Box className={"hover-line"}>
               <NavLink to="/help" activeClassName={"underline"}>
-                Help
+                Concierge
               </NavLink>
             </Box>
 
-            {/* BASKET */}
             <Basket
               cartItems={cartItems}
               onAdd={onAdd}
@@ -114,6 +118,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                     ? `${serverApi}/${authMember?.memberImage}`
                     : "/icons/default-user.svg"
                 }
+                alt="User"
                 aria-haspopup={"true"}
                 onClick={handleLogoutClick}
               />
@@ -129,14 +134,8 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                 elevation: 0,
                 sx: {
                   overflow: "visible",
-                  filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
+                  filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.18))",
                   mt: 1.5,
-                  "& .MuiAvatar-root": {
-                    width: 32,
-                    height: 32,
-                    ml: -0.5,
-                    mr: 1,
-                  },
                   "&:before": {
                     content: '""',
                     display: "block",
@@ -156,7 +155,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
             >
               <MenuItem onClick={handleLogoutRequest}>
                 <ListItemIcon>
-                  <Logout fontSize="small" style={{ color: "blue" }} />
+                  <Logout fontSize="small" style={{ color: "#C86D51" }} />
                 </ListItemIcon>
                 Logout
               </MenuItem>
@@ -166,11 +165,14 @@ export default function HomeNavbar(props: HomeNavbarProps) {
 
         <Stack className={"header-frame"}>
           <Stack className={"detail"}>
+            <span className="hero-kicker">ARCHITECTURAL LIVING</span>
             <Box className={"head-main-txt"}>
-              World's Most Delicious Cousine
+              Sculpted Forms for Modern Spaces
             </Box>
-            <Box className={"wel-txt"}>The Choice, not just a choice</Box>
-            <Box className={"service-txt"}>24 hours service</Box>
+            <Box className={"wel-txt"}>
+              Timeless solid walnut, natural bouclé, and minimalist silhouettes
+            </Box>
+            <Box className={"service-txt"}>White-glove delivery & custom finishes</Box>
             <Box className={"signup"}>
               {!authMember ? (
                 <Button
@@ -178,14 +180,17 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                   className="signup-button"
                   onClick={() => setSignupOpen(true)}
                 >
-                  SIGN UP
+                  JOIN SHOWROOM
                 </Button>
-              ) : null}
+              ) : (
+                <NavLink to="/products" style={{ textDecoration: "none" }}>
+                  <Button variant="contained" className="signup-button">
+                    EXPLORE COLLECTION
+                  </Button>
+                </NavLink>
+              )}
             </Box>
           </Stack>
-          <Box className={"logo-frame"}>
-            <div className={"logo-img"}></div>
-          </Box>
         </Stack>
       </Container>
     </div>

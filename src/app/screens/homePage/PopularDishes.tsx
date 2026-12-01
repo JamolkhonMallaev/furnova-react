@@ -1,105 +1,94 @@
 import React from "react";
 import { Box, Container, Stack } from "@mui/material";
-import { CssVarsProvider } from "@mui/joy/styles";
-import Card from "@mui/joy/Card";
-import CardCover from "@mui/joy/CardCover";
-import CardContent from "@mui/joy/CardContent";
-import Typography from "@mui/joy/Typography";
-import CardOverflow from "@mui/joy/CardOverflow";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
-
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
+import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
+import { useHistory } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrievePopularDishes } from "./selector";
+import { retrieveAdmiredFurnitures } from "./selector";
 import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
 
-// REDUX SLICE & SELECTOR
-const popularDishesRetriever = createSelector(
-  retrievePopularDishes,
-  (popularDishes) => ({ popularDishes }),
+const admiredFurnituresRetriever = createSelector(
+  retrieveAdmiredFurnitures,
+  (admiredFurnitures) => ({ admiredFurnitures }),
 );
 
 export default function PopularDishes() {
-  const { popularDishes } = useSelector(popularDishesRetriever);
+  const { admiredFurnitures } = useSelector(admiredFurnituresRetriever);
+  const history = useHistory();
 
-  // console.log(popularDishes);
   return (
-    <div className="popular-dishes-frame">
+    <section className="popular-dishes-frame">
       <Container>
         <Stack className="popular-section">
-          <Box className="category-title">Popular Dishes</Box>
-          <Stack className="cards-frame">
-            {popularDishes.length !== 0 ? (
-              popularDishes.map((product: Product) => {
-                const imagePath = `${serverApi}/${product.productImages[0]}`;
+          <div className="section-header-row">
+            <div>
+              <span className="section-eyebrow">MOST ADMIRED</span>
+              <Box className="category-title">Signature Pieces</Box>
+            </div>
+            <button
+              type="button"
+              className="section-view-all"
+              onClick={() => history.push("/products")}
+            >
+              Explore Full Catalog <ArrowOutwardIcon sx={{ fontSize: 16 }} />
+            </button>
+          </div>
+
+          <div className="signature-grid">
+            {admiredFurnitures.length !== 0 ? (
+              admiredFurnitures.map((product: Product) => {
+                const imagePath = product.productImages?.[0]
+                  ? `${serverApi}/${product.productImages[0]}`
+                  : "/img/default.jpeg";
+
                 return (
-                  <CssVarsProvider key={product._id}>
-                    <Card className="card">
-                      <CardCover>
-                        <img src={imagePath} alt="" />
-                      </CardCover>
-                      <CardCover className="card-cover" />
-                      <CardContent sx={{ justifyContent: "flex-end" }}>
-                        <Stack
-                          sx={{
-                            direction: "row",
-                            justifyContent: "space-between",
-                          }}
-                        >
-                          <Typography
-                            level="h2"
-                            fontSize="lg"
-                            textColor="#fff"
-                            mb={1}
-                          >
-                            {product.productName}
-                          </Typography>
+                  <article
+                    key={product._id}
+                    className="signature-card"
+                    onClick={() => history.push(`/products/${product._id}`)}
+                  >
+                    <img
+                      src={imagePath}
+                      alt={product.productName}
+                      className="signature-card-img"
+                    />
+                    <div className="signature-card-gradient" />
 
-                          <Typography
-                            sx={{
-                              fontWeight: "md",
-                              color: "neutral.300",
-                              alignItems: "center",
-                              display: "flex",
-                            }}
-                          >
-                            {product.productViews}
-                            <VisibilityIcon
-                              sx={{ fontSize: 25, marginLeft: "5px" }}
-                            />
-                          </Typography>
-                        </Stack>
-                      </CardContent>
+                    <div className="signature-card-top">
+                      <span className="signature-tag">
+                        {product.productCollection}
+                      </span>
+                      <span className="signature-views">
+                        <VisibilityOutlinedIcon sx={{ fontSize: 15 }} />
+                        {product.productViews}
+                      </span>
+                    </div>
 
-                      <CardOverflow
-                        sx={{
-                          display: "flex",
-                          gap: 1.5,
-                          py: 1.5,
-                          px: "var(--Card-padding)",
-                          borderTop: "1px solid",
-                          height: "60px",
-                        }}
-                      >
-                        <Typography
-                          startDecorator={<DescriptionOutlinedIcon />}
-                          textColor="neutral.300"
-                        >
-                          {product.productDesc}
-                        </Typography>
-                      </CardOverflow>
-                    </Card>
-                  </CssVarsProvider>
+                    <div className="signature-card-bottom">
+                      <div className="signature-title-row">
+                        <h3>{product.productName}</h3>
+                        <span className="signature-price">
+                          ${product.productPrice}
+                        </span>
+                      </div>
+                      <p>
+                        {product.productDesc ||
+                          "Sculpted solid wood silhouette crafted for contemporary living."}
+                      </p>
+                    </div>
+                  </article>
                 );
               })
             ) : (
-              <Box className="no-data">Popular products are not available!</Box>
+              <Box className="no-data">
+                Signature pieces are loading from showroom...
+              </Box>
             )}
-          </Stack>
+          </div>
         </Stack>
       </Container>
-    </div>
+    </section>
   );
 }

@@ -24,7 +24,6 @@ import { Member } from "../../../lib/types/member";
 import { serverApi } from "../../../lib/config";
 import { CartItem } from "../../../lib/types/search";
 
-// REDUX SLICE & SELECTOR
 const actionDispatch = (dispatch: Dispatch) => ({
   setRestaurant: (data: Member) => dispatch(setRestaurant(data)),
   setChosenProduct: (data: Product) => dispatch(setChosenProduct(data)),
@@ -65,12 +64,12 @@ export default function ChosenProduct(props: ChosenProductProps) {
       .getRestaurant()
       .then((data) => setRestaurant(data))
       .catch((err) => console.error(err));
-  }, []);
+  }, [productId]);
 
   if (!chosenProduct) return null;
   return (
     <div className={"chosen-product"}>
-      <Box className={"title"}>Product Detail</Box>
+      <Box className={"title"}>Architectural Piece Specification</Box>
       <Container className={"product-container"}>
         <Stack className={"chosen-product-slider"}>
           <Swiper
@@ -84,7 +83,11 @@ export default function ChosenProduct(props: ChosenProductProps) {
               const imagePath = `${serverApi}/${ele}`;
               return (
                 <SwiperSlide key={index}>
-                  <img className="slider-image" src={imagePath} />
+                  <img
+                    className="slider-image"
+                    src={imagePath}
+                    alt={chosenProduct.productName}
+                  />
                 </SwiperSlide>
               );
             })}
@@ -95,13 +98,17 @@ export default function ChosenProduct(props: ChosenProductProps) {
             <strong className={"product-name"}>
               {chosenProduct.productName}
             </strong>
-            <span className={"resto-name"}>{restaurant?.memberNick}</span>
-            <span className={"resto-name"}>{restaurant?.memberPhone}</span>
+            <span className={"resto-name"}>
+              Showroom: {restaurant?.memberNick || "FURNOVA Flagship"}
+            </span>
+            <span className={"resto-name"}>
+              Collection: {chosenProduct.productCollection} • Size: {chosenProduct.productSize}
+            </span>
             <Box className={"rating-box"}>
-              <Rating name="half-rating" defaultValue={2.5} precision={0.5} />
+              <Rating name="half-rating" defaultValue={4.5} precision={0.5} />
               <div className={"evaluation-box"}>
                 <div className={"product-view"}>
-                  <RemoveRedEyeIcon sx={{ mr: "10px" }} />
+                  <RemoveRedEyeIcon sx={{ mr: "8px" }} />
                   <span>{chosenProduct?.productViews}</span>
                 </div>
               </div>
@@ -109,11 +116,11 @@ export default function ChosenProduct(props: ChosenProductProps) {
             <p className={"product-desc"}>
               {chosenProduct?.productDesc
                 ? chosenProduct?.productDesc
-                : "No Description"}
+                : "Handcrafted solid hardwood frame finished with natural matte oil and stain-resistant woven upholstery."}
             </p>
-            <Divider height="1" width="100%" bg="#000000" />
+            <Divider height="1" width="100%" bg="#E5E2DC" />
             <div className={"product-price"}>
-              <span>Price:</span>
+              <span>Price</span>
               <span>${chosenProduct?.productPrice}</span>
             </div>
             <div className={"button-box"}>
@@ -129,6 +136,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
                   e.stopPropagation();
                 }}
                 variant="contained"
+                color="primary"
               >
                 Add To Basket
               </Button>

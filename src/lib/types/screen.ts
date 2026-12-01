@@ -11,8 +11,8 @@ export interface AppRootState {
 
 // HOMEPAGE
 export interface HomePageState {
-  popularDishes: Product[];
-  newDishes: Product[];
+  admiredFurnitures: Product[];
+  newFurnitures: Product[];
   topUsers: Member[];
 }
 
