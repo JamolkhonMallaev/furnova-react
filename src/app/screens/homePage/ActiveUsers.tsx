@@ -2,16 +2,19 @@ import React from "react";
 import { Box, Container, Stack } from "@mui/material";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrieveTopUsers } from "./selector";
+import { retrieveTopCustomers } from "./selector";
 import { serverApi } from "../../../lib/config";
 import { Member } from "../../../lib/types/member";
 
-const topUsersRetriever = createSelector(retrieveTopUsers, (topUsers) => ({
-  topUsers,
-}));
+const topCustomersRetriever = createSelector(
+  retrieveTopCustomers,
+  (topCustomers) => ({
+    topCustomers,
+  }),
+);
 
 export default function ActiveUsers() {
-  const { topUsers } = useSelector(topUsersRetriever);
+  const { topCustomers } = useSelector(topCustomersRetriever);
 
   return (
     <section className="active-users-frame">
@@ -23,8 +26,8 @@ export default function ActiveUsers() {
           </div>
 
           <div className="collectors-grid">
-            {topUsers.length !== 0 ? (
-              topUsers.map((member: Member) => {
+            {topCustomers.length !== 0 ? (
+              topCustomers.map((member: Member) => {
                 const imagePath = member.memberImage
                   ? `${serverApi}/${member.memberImage}`
                   : "/icons/default-user.svg";

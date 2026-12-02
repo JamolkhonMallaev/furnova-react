@@ -4,7 +4,7 @@ import { HomePageState } from "../../../lib/types/screen";
 const initialState: HomePageState = {
   admiredFurnitures: [],
   newFurnitures: [],
-  topUsers: [],
+  topCustomers: [],
 };
 
 const homePageSlice = createSlice({
@@ -17,13 +17,13 @@ const homePageSlice = createSlice({
     setNewFurnitures: (state, action) => {
       state.newFurnitures = action.payload;
     },
-    setTopUsers: (state, action) => {
-      state.topUsers = action.payload;
+    setTopCustomers: (state, action) => {
+      state.topCustomers = action.payload;
     },
   },
 });
 
-export const { setAdmiredFurnitures, setNewFurnitures, setTopUsers } =
+export const { setAdmiredFurnitures, setNewFurnitures, setTopCustomers } =
   homePageSlice.actions;
 
 const HomePageReducer = homePageSlice.reducer;

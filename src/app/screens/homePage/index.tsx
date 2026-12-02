@@ -7,7 +7,11 @@ import PopularDishes from "./PopularDishes";
 import Statistics from "./Statistics";
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
-import { setNewFurnitures, setAdmiredFurnitures, setTopUsers } from "./slice";
+import {
+  setNewFurnitures,
+  setAdmiredFurnitures,
+  setTopCustomers,
+} from "./slice";
 import { Product } from "../../../lib/types/product";
 import ProductService from "../../services/ProductService";
 import { ProductCollection } from "../../../lib/enums/product.enum";
@@ -19,11 +23,11 @@ const actionDispatch = (dispatch: Dispatch) => ({
   setAdmiredFurnitures: (data: Product[]) =>
     dispatch(setAdmiredFurnitures(data)),
   setNewFurnitures: (data: Product[]) => dispatch(setNewFurnitures(data)),
-  setTopUsers: (data: Member[]) => dispatch(setTopUsers(data)),
+  setTopCustomers: (data: Member[]) => dispatch(setTopCustomers(data)),
 });
 
 export default function HomePage() {
-  const { setAdmiredFurnitures, setNewFurnitures, setTopUsers } =
+  const { setAdmiredFurnitures, setNewFurnitures, setTopCustomers } =
     actionDispatch(useDispatch());
 
   useEffect(() => {
@@ -53,9 +57,9 @@ export default function HomePage() {
     // 3. Featured Collectors
     const member = new MemberService();
     member
-      .getTopUsers()
+      .getTopCustomers()
       .then((data) => {
-        setTopUsers(data);
+        setTopCustomers(data);
       })
       .catch((err) => console.log("Top Users error:", err));
   }, []);

@@ -12,7 +12,7 @@ export const retrieveNewFurnitures = createSelector(
   (HomePage) => HomePage.newFurnitures,
 );
 
-export const retrieveTopUsers = createSelector(
+export const retrieveTopCustomers = createSelector(
   selectHomePage,
-  (HomePage) => HomePage.topUsers,
+  (HomePage) => HomePage.topCustomers,
 );

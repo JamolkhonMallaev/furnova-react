@@ -13,7 +13,7 @@ export interface AppRootState {
 export interface HomePageState {
   admiredFurnitures: Product[];
   newFurnitures: Product[];
-  topUsers: Member[];
+  topCustomers: Member[];
 }
 
 // PRODUCTS PAGE

@@ -14,9 +14,9 @@ class MemberService {
     this.path = serverApi;
   }
 
-  public async getTopUsers(): Promise<Member[]> {
+  public async getTopCustomers(): Promise<Member[]> {
     try {
-      const url = this.path + "/member/top-users";
+      const url = this.path + "/member/top-customers";
       const result = await axios.get(url);
 
       return result.data;
