@@ -1,42 +1,42 @@
-import { MemberStatus, MemberType } from "../enums/member.enum";
+import { CustomerStatus, CustomerType } from "../enums/member.enum";
 
-export interface Member {
+export interface Customer {
   _id: string;
-  memberType: MemberType;
-  memberStatus: MemberStatus;
-  memberNick: string;
-  memberPhone: string;
-  memberPassword?: string;
-  memberAddress?: string;
-  memberDesc?: string;
-  memberImage?: string;
-  memberPoints: number;
+  customerType: CustomerType;
+  status: CustomerStatus;
+  name: string;
+  phone: string;
+  password?: string;
+  address?: string;
+  description?: string;
+  image?: string;
+  points: number;
   createdAt: Date;
   updatedAt: Date;
 }
 
 export interface MemberInput {
-  memberType?: MemberType;
-  memberStatus?: MemberStatus;
-  memberNick: string;
-  memberPhone: string;
-  memberPassword: string;
-  memberAddress?: string;
-  memberDesc?: string;
-  memberImage?: string;
-  memberPoints?: number;
+  customerType?: CustomerType;
+  status?: CustomerStatus;
+  name: string;
+  phone: string;
+  password: string;
+  address?: string;
+  description?: string;
+  image?: string;
+  points?: number;
 }
 
 export interface LoginInput {
-  memberNick: string;
-  memberPassword: string;
+  name: string;
+  password: string;
 }
 
-export interface MemberUpdateInput {
-  memberNick?: string;
-  memberPhone?: string;
-  memberPassword?: string;
-  memberAddress?: string;
-  memberDesc?: string;
-  memberImage?: string;
+export interface CustomerUpdateInput {
+  name?: string;
+  phone?: string;
+  password?: string;
+  address?: string;
+  description?: string;
+  image?: string | File;
 }

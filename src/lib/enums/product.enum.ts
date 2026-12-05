@@ -20,4 +20,7 @@ export enum ProductCollection {
   BOOKCASE = "BOOKCASE",
   DESK = "DESK",
   NIGHTSTANDS = "NIGHTSTANDS",
+  CHAIR = "CHAIR",
+  LIGHTING = "LIGHTING",
+  OTHER = "OTHER",
 }

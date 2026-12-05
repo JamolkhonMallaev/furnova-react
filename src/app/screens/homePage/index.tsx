@@ -16,14 +16,14 @@ import { Product } from "../../../lib/types/product";
 import ProductService from "../../services/ProductService";
 import { ProductCollection } from "../../../lib/enums/product.enum";
 import MemberService from "../../services/MemberService";
-import { Member } from "../../../lib/types/member"; // @ts-ignore
+import { Customer } from "../../../lib/types/member";
 import "../../../css/home.css";
 
 const actionDispatch = (dispatch: Dispatch) => ({
   setAdmiredFurnitures: (data: Product[]) =>
     dispatch(setAdmiredFurnitures(data)),
   setNewFurnitures: (data: Product[]) => dispatch(setNewFurnitures(data)),
-  setTopCustomers: (data: Member[]) => dispatch(setTopCustomers(data)),
+  setTopCustomers: (data: Customer[]) => dispatch(setTopCustomers(data)),
 });
 
 export default function HomePage() {

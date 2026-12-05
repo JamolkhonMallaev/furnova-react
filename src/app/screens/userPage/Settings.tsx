@@ -3,63 +3,52 @@ import CloudDownloadIcon from "@mui/icons-material/CloudDownload";
 import Button from "@mui/material/Button";
 import { useGlobals } from "../../hooks/useGlobals";
 import { useState } from "react";
-import { MemberUpdateInput } from "../../../lib/types/member";
+import { CustomerUpdateInput } from "../../../lib/types/member";
 import { T } from "../../../lib/types/common";
 import {
   sweetErrorHandling,
   sweetTopSmallSuccessAlert,
 } from "../../../lib/sweetAlert";
-import { Messages, serverApi } from "../../../lib/config";
+import { Messages } from "../../../lib/config";
 import MemberService from "../../services/MemberService";
 
-export function Settings() {
+interface SettingsProps {
+  imagePreview: string;
+  onImageChange: (image: string) => void;
+}
+
+export function Settings({ imagePreview, onImageChange }: SettingsProps) {
   const { authMember, setAuthMember } = useGlobals();
-  const [memberImage, setMemberImage] = useState<string>(
-    authMember?.memberImage
-      ? `${serverApi}/${authMember.memberImage}`
-      : "/icons/default-user.svg",
-  );
 
-  const [memberUpdateInput, setMemberUpdateInput] = useState<MemberUpdateInput>(
-    {
-      memberNick: authMember?.memberNick,
-      memberPhone: authMember?.memberPhone,
-      memberAddress: authMember?.memberAddress,
-      memberDesc: authMember?.memberDesc,
-      memberImage: authMember?.memberImage,
-    },
-  );
+  const [memberUpdateInput, setMemberUpdateInput] =
+    useState<CustomerUpdateInput>({
+      name: authMember?.name ?? "",
+      phone: authMember?.phone ?? "",
+      address: authMember?.address ?? "",
+      description: authMember?.description ?? "",
+      image: authMember?.image,
+    });
 
-  // Handlers
   const memberNickHandler = (e: T) => {
-    memberUpdateInput.memberNick = e.target.value;
-    setMemberUpdateInput({ ...memberUpdateInput });
+    setMemberUpdateInput({ ...memberUpdateInput, name: e.target.value });
   };
 
   const memberPhoneHandler = (e: T) => {
-    memberUpdateInput.memberPhone = e.target.value;
-    setMemberUpdateInput({ ...memberUpdateInput });
+    setMemberUpdateInput({ ...memberUpdateInput, phone: e.target.value });
   };
 
   const memberAddressHandler = (e: T) => {
-    memberUpdateInput.memberAddress = e.target.value;
-    setMemberUpdateInput({ ...memberUpdateInput });
+    setMemberUpdateInput({ ...memberUpdateInput, address: e.target.value });
   };
 
   const memberDescriptionHandler = (e: T) => {
-    memberUpdateInput.memberDesc = e.target.value;
-    setMemberUpdateInput({ ...memberUpdateInput });
+    setMemberUpdateInput({ ...memberUpdateInput, description: e.target.value });
   };
 
   const handleSubmitButton = async () => {
     try {
       if (!authMember) throw new Error(Messages.error2);
-      if (
-        memberUpdateInput.memberNick === "" ||
-        memberUpdateInput.memberPhone === "" ||
-        memberUpdateInput.memberAddress === "" ||
-        memberUpdateInput.memberDesc === ""
-      ) {
+      if (!memberUpdateInput.name?.trim() || !memberUpdateInput.phone?.trim()) {
         throw new Error(Messages.error3);
       }
 
@@ -75,94 +64,100 @@ export function Settings() {
   };
 
   const handleImageViewer = (e: T) => {
-    const file = e.target.files[0],
-      fileType = file.type,
-      validateImageTypes = ["image/jpg", "image/jpeg", "image/png"];
+    const file = e.target.files?.[0] as File | undefined;
+    if (!file) return;
+
+    const fileType = file.type;
+    const validateImageTypes = ["image/jpg", "image/jpeg", "image/png"];
 
     if (!validateImageTypes.includes(fileType)) {
       sweetErrorHandling(Messages.error5).then();
     } else {
-      if (file) {
-        memberUpdateInput.memberImage = file;
-        setMemberUpdateInput({ ...memberUpdateInput });
-        setMemberImage(URL.createObjectURL(file));
-      }
+      setMemberUpdateInput({ ...memberUpdateInput, image: file });
+      onImageChange(URL.createObjectURL(file));
     }
   };
 
   return (
-    <Box className={"settings"}>
-      <Box className={"member-media-frame"}>
-        <img src={memberImage} className={"mb-image"} />
-        <div className={"media-change-box"}>
-          <span>Upload image</span>
-          <p>JPG, JPEG, PNG formats only!</p>
-          <div className={"up-del-box"}>
-            <Button component="label" onChange={handleImageViewer}>
-              <CloudDownloadIcon />
-              <input type="file" hidden />
+    <Box className="settings">
+      <Box className="member-media-frame">
+        <img src={imagePreview} alt="Profile preview" className="mb-image" />
+        <div className="media-change-box">
+          <span>Profile Portrait</span>
+          <p>JPG, JPEG, PNG formats only</p>
+          <div className="up-del-box">
+            <Button component="label">
+              <CloudDownloadIcon sx={{ color: "#5C4033" }} />
+              <input
+                type="file"
+                accept="image/jpg,image/jpeg,image/png"
+                hidden
+                onChange={handleImageViewer}
+              />
             </Button>
           </div>
         </div>
       </Box>
-      <Box className={"input-frame"}>
-        <div className={"long-input"}>
-          <label className={"spec-label"}>Username</label>
+
+      <Box className="input-frame">
+        <div className="long-input">
+          <label className="spec-label">Full Name / Username</label>
           <input
-            className={"spec-input mb-nick"}
+            className="spec-input mb-nick"
             type="text"
-            placeholder={authMember?.memberNick}
-            value={memberUpdateInput.memberNick}
-            name="memberNick"
+            placeholder={authMember?.name}
+            value={memberUpdateInput.name}
+            name="name"
             onChange={memberNickHandler}
           />
         </div>
       </Box>
-      <Box className={"input-frame"}>
-        <div className={"short-input"}>
-          <label className={"spec-label"}>Phone</label>
+
+      <Box className="input-frame">
+        <div className="short-input">
+          <label className="spec-label">Phone Number</label>
           <input
-            className={"spec-input mb-phone"}
+            className="spec-input mb-phone"
             type="text"
-            placeholder={authMember?.memberPhone ?? "no phone"}
-            value={memberUpdateInput.memberPhone}
-            name="memberPhone"
+            placeholder={authMember?.phone ?? "No phone"}
+            value={memberUpdateInput.phone}
+            name="phone"
             onChange={memberPhoneHandler}
           />
         </div>
-        <div className={"short-input"}>
-          <label className={"spec-label"}>Address</label>
+        <div className="short-input">
+          <label className="spec-label">Delivery Address</label>
           <input
-            className={"spec-input  mb-address"}
+            className="spec-input mb-address"
             type="text"
-            placeholder={
-              authMember?.memberAddress
-                ? authMember.memberAddress
-                : "no address"
-            }
-            value={memberUpdateInput.memberAddress}
-            name="memberAddress"
+            placeholder={authMember?.address ?? "No address"}
+            value={memberUpdateInput.address}
+            name="address"
             onChange={memberAddressHandler}
           />
         </div>
       </Box>
-      <Box className={"input-frame"}>
-        <div className={"long-input"}>
-          <label className={"spec-label"}>Description</label>
+
+      <Box className="input-frame">
+        <div className="long-input">
+          <label className="spec-label">Interior Notes &amp; Bio</label>
           <textarea
-            className={"spec-textarea mb-description"}
-            placeholder={
-              authMember?.memberDesc ? authMember.memberDesc : "no description"
-            }
-            value={memberUpdateInput.memberDesc}
-            name="memberDesc"
+            className="spec-textarea mb-description"
+            placeholder={authMember?.description ?? "No description"}
+            value={memberUpdateInput.description}
+            name="description"
             onChange={memberDescriptionHandler}
           />
         </div>
       </Box>
-      <Box className={"save-box"}>
-        <Button variant={"contained"} onClick={handleSubmitButton}>
-          Save
+
+      <Box className="save-box">
+        <Button
+          variant="contained"
+          className="save-changes-btn"
+          onClick={handleSubmitButton}
+        >
+          Save Changes
         </Button>
       </Box>
     </Box>

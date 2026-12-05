@@ -70,9 +70,9 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       if (!isFulfill) throw new Error(Messages.error3);
 
       const signupInput: MemberInput = {
-        memberNick,
-        memberPhone,
-        memberPassword,
+        name: memberNick,
+        phone: memberPhone,
+        password: memberPassword,
       };
 
       const member = new MemberService();
@@ -93,8 +93,8 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       if (!isFulfill) throw new Error(Messages.error3);
 
       const loginInput: LoginInput = {
-        memberNick,
-        memberPassword,
+        name: memberNick,
+        password: memberPassword,
       };
 
       const member = new MemberService();
@@ -132,8 +132,20 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
               }
               alt="FURNOVA Showroom"
             />
-            <Stack sx={{ marginLeft: "40px", justifyContent: "center", alignItems: "center", flex: 1 }}>
-              <h2 style={{ fontFamily: "'Cormorant Garamond', serif", marginBottom: "12px" }}>
+            <Stack
+              sx={{
+                marginLeft: "40px",
+                justifyContent: "center",
+                alignItems: "center",
+                flex: 1,
+              }}
+            >
+              <h2
+                style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  marginBottom: "12px",
+                }}
+              >
                 Join FURNOVA
               </h2>
               <TextField
@@ -159,7 +171,12 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
                 onKeyDown={handlePasswordKeyDown}
               />
               <Fab
-                sx={{ marginTop: "24px", width: "160px", backgroundColor: "#C86D51", color: "#fff" }}
+                sx={{
+                  marginTop: "24px",
+                  width: "160px",
+                  backgroundColor: "#C86D51",
+                  color: "#fff",
+                }}
                 variant="extended"
                 onClick={handleSignupRequest}
               >
@@ -200,7 +217,12 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
                 flex: 1,
               }}
             >
-              <h2 style={{ fontFamily: "'Cormorant Garamond', serif", marginBottom: "12px" }}>
+              <h2
+                style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  marginBottom: "12px",
+                }}
+              >
                 Client Sign In
               </h2>
               <TextField
@@ -219,7 +241,12 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
                 onKeyDown={handlePasswordKeyDown}
               />
               <Fab
-                sx={{ marginTop: "24px", width: "150px", backgroundColor: "#C86D51", color: "#fff" }}
+                sx={{
+                  marginTop: "24px",
+                  width: "150px",
+                  backgroundColor: "#C86D51",
+                  color: "#fff",
+                }}
                 variant={"extended"}
                 onClick={handleLoginRequest}
               >

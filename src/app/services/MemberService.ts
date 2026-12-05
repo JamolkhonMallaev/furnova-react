@@ -2,9 +2,9 @@ import axios from "axios";
 import { serverApi } from "../../lib/config";
 import {
   LoginInput,
-  Member,
+  Customer,
   MemberInput,
-  MemberUpdateInput,
+  CustomerUpdateInput,
 } from "../../lib/types/member";
 
 class MemberService {
@@ -14,24 +14,32 @@ class MemberService {
     this.path = serverApi;
   }
 
-  public async getTopCustomers(): Promise<Member[]> {
+  public async getTopCustomers(): Promise<Customer[]> {
     try {
       const url = this.path + "/member/top-customers";
       const result = await axios.get(url);
+      const payload = result.data;
+      const customers = Array.isArray(payload)
+        ? payload
+        : (payload?.topCustomers ?? payload?.customers ?? payload?.data);
 
-      return result.data;
+      if (!Array.isArray(customers)) {
+        throw new Error("Unexpected response from /member/top-customers");
+      }
+
+      return customers;
     } catch (err) {
       console.log("Error, getTopUsers", err);
       throw err;
     }
   }
 
-  public async getRestaurant(): Promise<Member> {
+  public async getRestaurant(): Promise<Customer> {
     try {
       const url = this.path + "/member/restaurant";
       const result = await axios.get(url);
 
-      const restaurant: Member = result.data;
+      const restaurant: Customer = result.data;
       return restaurant;
     } catch (err) {
       console.log("Error, getRestaurant", err);
@@ -39,30 +47,36 @@ class MemberService {
     }
   }
 
-  public async signup(input: MemberInput): Promise<Member> {
+  public async signup(input: MemberInput): Promise<Customer> {
     try {
-      const url = this.path + "/member/signup";
+      const url = this.path + "/customer/signup";
       const result = await axios.post(url, input, { withCredentials: true });
 
-      const member: Member = result.data.member;
-      localStorage.setItem("memberData", JSON.stringify(member));
+      const customer: Customer =
+        result.data.customer ?? result.data.member ?? result.data;
+      if (!customer?._id)
+        throw new Error("Signup response did not include a customer");
+      localStorage.setItem("memberData", JSON.stringify(customer));
 
-      return member;
+      return customer;
     } catch (err) {
       console.log("Error, signup", err);
       throw err;
     }
   }
 
-  public async login(input: LoginInput): Promise<Member> {
+  public async login(input: LoginInput): Promise<Customer> {
     try {
-      const url = this.path + "/member/login";
+      const url = this.path + "/customer/login";
       const result = await axios.post(url, input, { withCredentials: true });
 
-      const member: Member = result.data.member;
-      localStorage.setItem("memberData", JSON.stringify(member));
+      const customer: Customer =
+        result.data.customer ?? result.data.member ?? result.data;
+      if (!customer?._id)
+        throw new Error("Login response did not include a customer");
+      localStorage.setItem("memberData", JSON.stringify(customer));
 
-      return member;
+      return customer;
     } catch (err) {
       console.log("Error, login", err);
       throw err;
@@ -71,7 +85,7 @@ class MemberService {
 
   public async logout(): Promise<void> {
     try {
-      const url = this.path + "/member/logout";
+      const url = this.path + "/customer/logout";
       const result = await axios.post(url, {}, { withCredentials: true });
 
       localStorage.removeItem("memberData");
@@ -83,27 +97,27 @@ class MemberService {
     }
   }
 
-  public async updateMember(input: MemberUpdateInput): Promise<Member> {
+  public async updateMember(input: CustomerUpdateInput): Promise<Customer> {
     try {
       const formData = new FormData();
-      formData.append("memberNick", input.memberNick || "");
-      formData.append("memberPhone", input.memberPhone || "");
-      formData.append("memberAddress", input.memberAddress || "");
-      formData.append("memberDesc", input.memberDesc || "");
-      formData.append("memberImage", input.memberImage || "");
+      formData.append("name", input.name || "");
+      formData.append("phone", input.phone || "");
+      formData.append("address", input.address || "");
+      formData.append("description", input.description || "");
 
-      const result = await axios(`${serverApi}/member/update`, {
+      if (input.image instanceof File) {
+        formData.append("image", input.image);
+      }
+
+      const result = await axios(`${serverApi}/customer/update`, {
         method: "POST",
         data: formData,
         withCredentials: true,
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
       });
 
-      const member: Member = result.data;
-      localStorage.setItem("memberData", JSON.stringify(member));
-      return member;
+      const customer: Customer = result.data.customer ?? result.data;
+      localStorage.setItem("memberData", JSON.stringify(customer));
+      return customer;
     } catch (err) {
       console.log("Error, updateMember", err);
       throw err;

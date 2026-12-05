@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
 import { retrieveTopCustomers } from "./selector";
 import { serverApi } from "../../../lib/config";
-import { Member } from "../../../lib/types/member";
+import { Customer } from "../../../lib/types/member";
 
 const topCustomersRetriever = createSelector(
   retrieveTopCustomers,
@@ -27,18 +27,20 @@ export default function ActiveUsers() {
 
           <div className="collectors-grid">
             {topCustomers.length !== 0 ? (
-              topCustomers.map((member: Member) => {
-                const imagePath = member.memberImage
-                  ? `${serverApi}/${member.memberImage}`
+              topCustomers.map((member: Customer) => {
+                const image = member.image;
+                const name = member.name || "Member";
+                const imagePath = image
+                  ? `${serverApi}/${image}`
                   : "/icons/default-user.svg";
 
                 return (
                   <div key={member._id} className="collector-card">
                     <div className="collector-avatar-wrap">
-                      <img src={imagePath} alt={member.memberNick} />
+                      <img src={imagePath} alt={name} />
                     </div>
                     <div className="collector-info">
-                      <h4>{member.memberNick}</h4>
+                      <h4>{name}</h4>
                       <span>Verified Member</span>
                     </div>
                   </div>

@@ -110,8 +110,8 @@ export default function OtherNavbar(props: OtherNavbarProps) {
               <img
                 className="user-avatar"
                 src={
-                  authMember?.memberImage
-                    ? `${serverApi}/${authMember?.memberImage}`
+                  authMember?.image
+                    ? `${serverApi}/${authMember.image}`
                     : "/icons/default-user.svg"
                 }
                 alt="User"

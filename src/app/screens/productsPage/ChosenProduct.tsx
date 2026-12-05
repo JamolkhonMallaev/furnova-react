@@ -20,12 +20,12 @@ import { createSelector } from "reselect";
 import { retrieveChosenProduct, retrieveRestaurant } from "./selector";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
-import { Member } from "../../../lib/types/member";
+import { Customer } from "../../../lib/types/member";
 import { serverApi } from "../../../lib/config";
 import { CartItem } from "../../../lib/types/search";
 
 const actionDispatch = (dispatch: Dispatch) => ({
-  setRestaurant: (data: Member) => dispatch(setRestaurant(data)),
+  setRestaurant: (data: Customer) => dispatch(setRestaurant(data)),
   setChosenProduct: (data: Product) => dispatch(setChosenProduct(data)),
 });
 const chosenProductRetriever = createSelector(
@@ -99,7 +99,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
               {chosenProduct.productName}
             </strong>
             <span className={"resto-name"}>
-              Showroom: {restaurant?.memberNick || "FURNOVA Flagship"}
+              Showroom: {restaurant?.name || "FURNOVA Flagship"}
             </span>
             <span className={"resto-name"}>
               Collection: {chosenProduct.productCollection} • Size: {chosenProduct.productSize}

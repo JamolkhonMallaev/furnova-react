@@ -114,8 +114,8 @@ export default function HomeNavbar(props: HomeNavbarProps) {
               <img
                 className="user-avatar"
                 src={
-                  authMember?.memberImage
-                    ? `${serverApi}/${authMember?.memberImage}`
+                  authMember?.image
+                    ? `${serverApi}/${authMember.image}`
                     : "/icons/default-user.svg"
                 }
                 alt="User"

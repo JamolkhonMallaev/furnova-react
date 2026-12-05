@@ -1,9 +1,9 @@
 import { createContext, useContext } from "react";
-import { Member } from "../../lib/types/member";
+import { Customer } from "../../lib/types/member";
 
 interface GlobalInterface {
-  authMember: Member | null;
-  setAuthMember: (member: Member | null) => void;
+  authMember: Customer | null;
+  setAuthMember: (member: Customer | null) => void;
   orderBuilder: Date;
   setOrderBuilder: (input: Date) => void;
 }

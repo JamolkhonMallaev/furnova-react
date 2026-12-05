@@ -1,337 +1,851 @@
 .user-page {
-	width: 100%;
-	height: auto;
-	display: flex;
-	background: #f8f8ff;
+  width: 100%;
+  min-height: 80vh;
+  background: #f7f4ef;
+  color: #2c221e;
+  padding: 48px 0 96px;
 }
 
-.user-page .css-heg063-MuiTabs-flexContainer {
-	flex-direction: column;
+.account-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  align-items: start;
 }
 
-.user-page .css-mn3ro6-MuiTabs-indicator {
-	height: 0px;
-	width: 0px;
+/* SIDEBAR */
+.account-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.user-page .css-1ujnqem-MuiTabs-root {
-	width: 100%;
+.sidebar-menu-card {
+  background: #ffffff;
+  border: 1px solid #e7e0d6;
+  border-radius: 18px;
+  padding: 20px 14px;
+  box-shadow: 0 10px 30px rgba(44, 34, 30, 0.04);
 }
 
-.user-page .my-page-frame {
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: row;
-	padding: 50px 0 50px 0;
+.sidebar-heading {
+  padding: 0 14px 12px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #8c7b70;
 }
 
-.my-page-frame .my-page-left {
-	width: 70%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.my-page-left .menu-name {
-	width: 100%;
-	height: 70px;
-	display: flex;
-	justify-content: center;
-	border-bottom: 1px solid #f8f8ff;
-	font-family: 'Poppins';
-	font-style: normal;
-	font-weight: 600;
-	font-size: 45px;
-	color: #f8f8ff;
+.sidebar-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a3d36;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
 }
 
-.my-page-left .menu-content {
-	margin-top: 10px;
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
+.sidebar-nav-item:hover {
+  background: #f5efe7;
+  color: #2c221e;
 }
 
-.my-page-left .write-content {
-	margin-top: 10px;
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
+.sidebar-nav-item.active {
+  background: #5c4033;
+  color: #ffffff;
+  font-weight: 600;
 }
 
-.user-page .menu-content .post-content {
-	margin-top: 10px;
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
+.sidebar-pill {
+  margin-left: auto;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #efe7dc;
+  color: #5c4033;
+  font-size: 11px;
+  font-weight: 700;
 }
 
-.my-page-frame .my-page-right {
-	margin-left: 30px;
-	width: 30%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
+.sidebar-nav-item.active .sidebar-pill {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
 }
 
-.user-page .order-info-box {
-	position: relative;
-	padding: 20px;
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	background: #f6f2ff;
-	box-shadow: 15px 14px 4px rgba(0, 0, 0, 0.25), inset -1px 0px 16px 13px rgb(24 23 112 / 20%);
-	border-radius: 16px;
+.sidebar-divider {
+  height: 1px;
+  background: #ece5dc;
+  margin: 8px 14px;
 }
 
-.user-page .order-info-box .settings-btn {
-	position: absolute;
-	top: 6%;
-	right: 19%;
-	cursor: pointer;
+.sidebar-nav-item.logout-item {
+  color: #a64438;
 }
 
-.user-page .order-info-box .order-user-img {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
+.sidebar-nav-item.logout-item:hover {
+  background: #fdf1ef;
 }
 
-.user-page .order-info-box .order-user-img .order-user-avatar {
-	width: 150px;
-	height: 150px;
-	filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
-	border-radius: 37px;
+/* Promotional Furniture Banner */
+.sidebar-promo-card {
+  position: relative;
+  height: 290px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e7e0d6;
+  box-shadow: 0 12px 28px rgba(44, 34, 30, 0.06);
 }
 
-.user-page .order-info-box .order-user-icon-box {
-	position: absolute;
-	padding: 5px;
-	width: 37px;
-	height: 37px;
-	top: 81%;
-	right: 0;
-	display: flex;
-	background: rgb(209 209 209 / 33%);
-	border-radius: 37px;
+.sidebar-promo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.user-page .order-info-box .order-user-name {
-	margin-top: 10px;
-	font-family: 'Commissioner';
-	font-style: normal;
-	font-weight: 500;
-	font-size: 28px;
-	line-height: 36px;
-	color: #08090d;
+.sidebar-promo-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 23, 19, 0.1) 0%,
+    rgba(30, 23, 19, 0.88) 100%
+  );
 }
 
-.user-page .order-info-box .order-user-prof {
-	font-family: 'Commissioner';
-	font-style: normal;
-	font-weight: 500;
-	font-size: 20px;
-	line-height: 36px;
-	color: #a1a1a1;
+.promo-kicker {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #e4cbb8;
+  margin-bottom: 6px;
 }
 
-.user-page .order-info-box .user-media-box {
-	margin-top: 10px;
-	width: 60%;
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
+.sidebar-promo-overlay h4 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0 0 6px;
 }
 
-.user-page .order-info-box .user-desc {
-	margin-top: 30px;
-	width: 90%;
-	display: flex;
-	justify-content: center;
-	font-family: 'DM Sans';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 16px;
-	line-height: 24px;
-	color: #616164;
+.sidebar-promo-overlay p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 14px;
 }
 
-.user-page .order-info-box .css-1e3kzd4-MuiButtonBase-root-MuiButton-root {
-	margin-top: 15px;
-	min-width: 90%;
-	height: 44px;
-	text-transform: capitalize;
-	font-style: normal;
-	font-weight: 600;
-	font-size: 25px;
-	line-height: 38px;
-	color: #f8f8ff;
+.promo-cta-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #2c221e;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
-.user-page .menu-box img {
-	width: 25px;
+.promo-cta-btn:hover {
+  background: #5c4033;
+  color: #ffffff;
 }
 
-.user-page .menu-box span {
-	margin-left: 30px;
-	font-family: 'Poppins';
-	font-style: normal;
-	font-weight: 600;
-	font-size: 25px;
-	line-height: 38px;
-	color: #000000;
+/* MAIN ACCOUNT STACK */
+.account-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
+/* PROFILE BANNER */
+.profile-banner-card {
+  background: #ffffff;
+  border: 1px solid #e7e0d6;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(44, 34, 30, 0.04);
+}
+
+.profile-banner-backdrop {
+  height: 112px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(62, 43, 35, 0.88) 0%,
+      rgba(92, 64, 51, 0.72) 100%
+    ),
+    url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+.profile-banner-body {
+  padding: 0 32px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.profile-avatar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: -52px;
+}
+
+.profile-avatar-ring {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 4px;
+  box-shadow: 0 10px 24px rgba(44, 34, 30, 0.14);
+}
+
+.profile-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f1ebe2;
+}
+
+.avatar-edit-trigger {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #5c4033;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.avatar-edit-trigger:hover {
+  background: #3e2b23;
+}
+
+.profile-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.profile-name-row h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #2c221e;
+  margin: 0;
+}
+
+.membership-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #edf5ef;
+  color: #2f6b43;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.profile-meta-line {
+  margin: 6px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  color: #786a60;
+  flex-wrap: wrap;
+}
+
+.profile-banner-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.meta-separator {
+  color: #cbbeb2;
+}
+
+.edit-profile-btn {
+  border-color: #cbbeb2 !important;
+  color: #2c221e !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+}
+
+.edit-profile-btn:hover {
+  border-color: #5c4033 !important;
+  background: #faf6f1 !important;
+}
+
+.edit-action-pair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cancel-edit-btn,
+.cancel-outline-btn {
+  color: #6e6057 !important;
+  border-color: #d8cfc3 !important;
+  border-radius: 10px !important;
+  text-transform: none !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-weight: 600 !important;
+}
+
+.save-changes-btn {
+  background-color: #5c4033 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  padding: 8px 20px !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+
+.save-changes-btn:hover {
+  background-color: #432e24 !important;
+}
+
+/* SHARED ACCOUNT CARDS */
+.account-card {
+  background: #ffffff;
+  border: 1px solid #e7e0d6;
+  border-radius: 20px;
+  padding: 28px 32px;
+  box-shadow: 0 10px 30px rgba(44, 34, 30, 0.04);
+}
+
+.card-eyebrow {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #8c6d56;
+  margin-bottom: 4px;
+}
+
+.account-card h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #2c221e;
+  margin: 0;
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.inline-edit-link {
+  border: none;
+  background: transparent;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5c4033;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* MIDDLE GRID */
+.account-middle-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.info-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.info-field-full {
+  grid-column: 1 / -1;
+}
+
+.info-field label {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8c7b70;
+  margin-bottom: 6px;
+}
+
+.info-value {
+  margin: 0;
+  padding: 11px 14px;
+  background: #faf7f2;
+  border: 1px solid #ede6dc;
+  border-radius: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #2c221e;
+}
+
+.account-input,
+.account-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  background: #ffffff;
+  border: 1px solid #bfa996;
+  border-radius: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  color: #2c221e;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.account-input:focus,
+.account-textarea:focus {
+  border-color: #5c4033;
+  box-shadow: 0 0 0 3px rgba(92, 64, 51, 0.12);
+}
+
+.account-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.card-save-footer {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #ece5dc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.image-format-hint {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: #8c7b70;
+}
+
+/* MY ACTIVITY + CUSTOMER SUPPORT */
+.account-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.activity-stats-list {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity-stat-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #faf7f2;
+  border: 1px solid #ede6dc;
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.activity-stat-box:hover {
+  border-color: #5c4033;
+  transform: translateY(-2px);
+}
+
+.stat-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #efe6da;
+  color: #5c4033;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-copy strong {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: #2c221e;
+}
+
+.stat-copy span {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: #786a60;
+}
+
+/* Customer Support Card */
+.support-card {
+  background: #f3ece2;
+  border-color: #e3d7c7;
+}
+
+.support-icon-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #5c4033;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.support-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c221e;
+  margin: 0 0 8px;
+}
+
+.support-card p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5c4f47;
+  margin: 0 0 18px;
+}
+
+.contact-support-btn {
+  width: 100%;
+  background-color: #2c221e !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  padding: 10px 18px !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+}
+
+.contact-support-btn:hover {
+  background-color: #5c4033 !important;
+}
+
+/* RECENT ORDERS */
+.recent-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recent-order-row {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 0.7fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  background: #faf7f2;
+  border: 1px solid #ede6dc;
+  border-radius: 14px;
+}
+
+.order-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.order-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #ebe3d7;
+  flex-shrink: 0;
+}
+
+.order-product-cell h4 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c221e;
+  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.order-id-sub {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: #8c7b70;
+}
+
+.order-status-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.order-status-pill.status-pause {
+  background: #fdf3e4;
+  color: #9c651c;
+}
+
+.order-status-pill.status-process {
+  background: #eef3fa;
+  color: #2d5585;
+}
+
+.order-status-pill.status-finish {
+  background: #edf5ef;
+  color: #2f6b43;
+}
+
+.order-total-label {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  color: #8c7b70;
+}
+
+.order-total-cell strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #2c221e;
+}
+
+.view-details-btn {
+  border-color: #cbbeb2 !important;
+  color: #2c221e !important;
+  border-radius: 8px !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+}
+
+.view-details-btn:hover {
+  border-color: #5c4033 !important;
+  background: #ffffff !important;
+}
+
+.orders-empty-state {
+  padding: 36px 20px;
+  text-align: center;
+  background: #faf7f2;
+  border: 1px dashed #dfd6c9;
+  border-radius: 14px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  color: #786a60;
+}
+
+.orders-empty-state p {
+  margin: 0 0 14px;
+}
+
+/* STANDALONE SETTINGS SUBCOMPONENT */
 .user-page .settings {
-	width: 95%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
-}
-
-.user-page .settings .input-frame {
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-}
-
-.user-page .settings .short-input {
-	width: 49%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
-}
-
-.user-page .settings .long-input {
-	width: 100%;
-	height: auto;
-	display: flex;
-	flex-direction: column;
-}
-.user-page .settings .spec-label {
-	font-family: 'Source Serif Pro';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 16px;
-	line-height: 25px;
-	color: #f8f8ff;
-}
-
-.user-page .settings .spec-input {
-	position: relative;
-	margin-top: 10px;
-	padding-left: 20px;
-	width: 100%;
-	height: 54px;
-	border: none;
-	background: #f7f7f7;
-	box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-	border-radius: 5px;
-	font-family: 'GT Walsheim Pro';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 15px;
-	line-height: 26px;
-	color: #4f547b;
-}
-
-.user-page .settings .spec-textarea {
-	position: relative;
-	margin-top: 10px;
-	padding: 20px;
-	width: 100%;
-	height: 200px;
-	border: none;
-	background: #f7f7f7;
-	box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-	border-radius: 5px;
-	font-family: 'GT Walsheim Pro';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 15px;
-	line-height: 26px;
-	color: #4f547b;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .user-page .settings .member-media-frame {
-	margin-top: 25px;
-	position: relative;
-	padding: 10px;
-	width: 100%;
-	height: auto;
-	display: flex;
-	border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .user-page .settings .member-media-frame .mb-image {
-	width: 100px;
-	height: 100px;
-	border-radius: 50%;
-}
-
-.user-page .settings .media_change-box {
-	position: relative;
-	margin-left: 20px;
-	width: auto;
-	height: 100%;
-	display: flex;
-	flex-direction: column;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #dfd9ce;
 }
 
 .user-page .settings .media-change-box span {
-	font-family: 'GT Walsheim Pro';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 16px;
-	line-height: 18px;
-	color: #140342;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c221e;
 }
 
 .user-page .settings .media-change-box p {
-	margin: 10px 0px 14px 0px;
-	font-family: 'GT Walsheim Pro';
-	font-style: normal;
-	font-weight: 400;
-	font-size: 14px;
-	line-height: 16px;
-	color: #4f547b;
+  margin: 4px 0 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: #8c7b70;
 }
 
 .user-page .settings .up-del-box {
-	position: relative;
-	width: 37px;
-	height: 37px;
-	display: flex;
-	background: #cbcbcb;
-	border-radius: 8px;
-	justify-content: center;
-	align-items: center;
+  display: inline-flex;
+  background: #f1ede6;
+  border-radius: 8px;
 }
 
-.user-page .settings .up-del-box input {
-	position: absolute;
-	width: 20px;
-	height: 16px;
-	padding: 0;
-	background: red;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	border: 0;
+.user-page .settings .input-frame {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.user-page .settings .short-input {
+  width: 49%;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-page .settings .long-input {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-page .settings .spec-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c221e;
+  margin-bottom: 6px;
+}
+
+.user-page .settings .spec-input {
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid #dfd9ce;
+  border-radius: 10px;
+  background: #faf7f2;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  color: #2c221e;
+}
+
+.user-page .settings .spec-textarea {
+  height: 140px;
+  padding: 14px 16px;
+  border: 1px solid #dfd9ce;
+  border-radius: 10px;
+  background: #faf7f2;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  color: #2c221e;
 }
 
 .user-page .settings .save-box {
-	display: flex;
-	justify-content: flex-end;
-	margin-top: 25px;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+  .account-middle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .profile-banner-body {
+    padding: 0 20px 24px;
+  }
+  .info-fields-grid {
+    grid-template-columns: 1fr;
+  }
+  .recent-order-row {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+  }
 }
