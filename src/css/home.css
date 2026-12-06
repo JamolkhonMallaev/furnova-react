@@ -353,125 +353,487 @@
   color: #c86d51;
 }
 
-/* 4. FULL-WIDTH ATELIER VIDEO SECTION */
-.homepage .ads-restaurant-frame {
+/* ATELIER FILM / ADVERTISEMENT SHOWCASE */
+.ads-restaurant-frame {
   position: relative;
   width: 100%;
-  height: 540px;
+  height: 580px;
   overflow: hidden;
-  background: #141312;
+  background: #1c1a18;
 }
 
-.homepage .ads-restaurant-frame .ads-video {
+.ads-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  filter: brightness(0.84) contrast(1.04);
 }
 
 .ads-video-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    90deg,
-    rgba(20, 19, 18, 0.76) 0%,
-    rgba(20, 19, 18, 0.28) 60%,
-    rgba(20, 19, 18, 0.15) 100%
+    180deg,
+    rgba(24, 22, 20, 0.42) 0%,
+    rgba(24, 22, 20, 0.28) 45%,
+    rgba(24, 22, 20, 0.82) 100%
   );
   display: flex;
-  align-items: center;
+  align-items: stretch;
+}
+
+.ads-overlay-container {
+  height: 100%;
+  padding-top: 48px;
+  padding-bottom: 34px;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ads-main-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
 }
 
 .ads-caption-box {
-  max-width: 520px;
+  max-width: 560px;
+}
+
+.ads-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(24, 22, 20, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  margin-bottom: 18px;
+}
+
+.ads-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cc7055;
 }
 
 .ads-kicker {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(8px);
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #e8e1d5;
-  margin-bottom: 16px;
+  letter-spacing: 0.18em;
+  color: #f8f7fc;
 }
 
-.ads-caption-box h3 {
+.ads-caption-box h2 {
   font-family: "Cormorant Garamond", serif;
-  font-size: 46px;
+  font-size: 48px;
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.1;
   color: #ffffff;
   margin: 0 0 14px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.28);
 }
 
 .ads-caption-box p {
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 15px;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.85);
-  margin: 0;
+  line-height: 1.7;
+  color: rgba(248, 247, 252, 0.88);
+  margin: 0 0 26px;
 }
 
-/* 5. FEATURED COLLECTORS (ACTIVE USERS) */
-.homepage .active-users-frame {
-  padding: 88px 0 44px;
+.ads-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ads-primary-btn {
+  background-color: #cc7055 !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  padding: 11px 24px !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  box-shadow: 0 10px 24px rgba(204, 112, 85, 0.32) !important;
+}
+
+.ads-primary-btn:hover {
+  background-color: #b55d43 !important;
+}
+
+.ads-secondary-link {
+  border: none;
+  background: transparent;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f8f7fc;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  padding: 6px 0;
+  transition: color 0.2s ease;
+}
+
+.ads-secondary-link:hover {
+  color: #e9dfd0;
+}
+
+/* Playback Controls */
+.ads-media-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ads-control-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(24, 22, 20, 0.48);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ads-control-btn:hover {
+  background: #cc7055;
+  border-color: #cc7055;
+}
+
+/* Bottom Craft Bar */
+.ads-craft-strip {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ads-craft-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.ads-craft-item span {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #cc7055;
+}
+
+.ads-craft-item strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(248, 247, 252, 0.9);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .ads-restaurant-frame {
+    height: 540px;
+  }
+
+  .ads-caption-box h2 {
+    font-size: 38px;
+  }
+
+  .ads-craft-strip {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ads-restaurant-frame {
+    height: 520px;
+  }
+
+  .ads-overlay-container {
+    padding-top: 32px;
+    padding-bottom: 24px;
+  }
+
+  .ads-caption-box h2 {
+    font-size: 30px;
+  }
+
+  .ads-caption-box p {
+    font-size: 13.5px;
+  }
+}
+
+/* FEATURED COLLECTORS (ACTIVE USERS) */
+.active-users-frame {
+  width: 100%;
+  padding: 88px 0 96px;
+  background: #f8f7fc;
+  color: #252525;
+}
+
+.active-users-frame .main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-header-centered {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 48px;
+}
+
+.section-eyebrow {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #cc7055;
+  margin-bottom: 8px;
+}
+
+.active-users-frame .category-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #252525;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #77736d;
+  margin: 0;
 }
 
 .collectors-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 
 .collector-card {
   background: #ffffff;
-  border: 1px solid #eae6df;
-  border-radius: 16px;
-  padding: 16px;
+  border: 1px solid #e8e5e0;
+  border-radius: 20px;
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+  box-shadow: 0 10px 28px rgba(37, 37, 37, 0.04);
   transition:
     transform 0.25s ease,
-    box-shadow 0.25s ease;
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .collector-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(30, 30, 30, 0.06);
+  transform: translateY(-5px);
+  border-color: #d8cfc3;
+  box-shadow: 0 18px 36px rgba(37, 37, 37, 0.08);
 }
 
-.collector-avatar-wrap {
+.collector-card-top {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #f1ede6;
-  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
 }
 
-.collector-avatar-wrap img {
+.collector-rank-badge {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #77736d;
+  background: #f5f1eb;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.collector-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #faf3ee;
+  color: #cc7055;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Portrait & Monogram */
+.collector-avatar-stage {
+  width: 100%;
+  aspect-ratio: 1 / 0.92;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f4efe7;
+  margin-bottom: 18px;
+}
+
+.collector-avatar-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
 }
 
-.collector-info h4 {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 16px;
+.collector-card:hover .collector-avatar-img {
+  transform: scale(1.04);
+}
+
+.collector-monogram-avatar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #efe7dc 0%, #e4d7c5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.collector-monogram-avatar span {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #dfd3c3;
+  color: #cc7055;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
   font-weight: 700;
-  color: #1e1e1e;
-  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(37, 37, 37, 0.06);
 }
 
-.collector-info span {
+/* Member Details */
+.collector-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+}
+
+.collector-name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #252525;
+  margin: 0 0 6px;
+}
+
+.collector-location {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 12px;
-  color: #8c877e;
+  color: #77736d;
+  margin-bottom: 10px;
+  max-width: 100%;
+}
+
+.collector-location span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collector-bio {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #6a6660;
+  margin: 0 0 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Footer Chips */
+.collector-meta-footer {
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid #f0ece5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.collector-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f8f7fc;
+  border: 1px solid #ece7df;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #5c5751;
+}
+
+.collector-meta-chip svg {
+  color: #d8b477;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .collectors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .active-users-frame {
+    padding: 64px 0 72px;
+  }
+
+  .active-users-frame .category-title {
+    font-size: 32px;
+  }
+
+  .collectors-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* 6. SHOWROOM EVENTS CAROUSEL */

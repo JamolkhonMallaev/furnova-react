@@ -1,66 +1,254 @@
-.foot-desc-txt {
-  margin-top: 20px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 14px;
-  line-height: 1.7;
-  color: #A5A19A;
+.furnova-footer {
+  width: 100%;
+  background: #1e1c1a;
+  color: #e8e3dc;
+  padding: 76px 0 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.sns-context {
-  margin-top: 20px;
-  width: 140px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+.footer-main-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr 0.85fr 1.25fr;
+  gap: 44px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.foot-category-title {
-  font-family: 'Cormorant Garamond', serif;
+/* BRAND COLUMN */
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+
+.footer-brand-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.footer-wordmark {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
   font-weight: 700;
-  font-size: 22px;
-  color: #FFFFFF;
+  letter-spacing: 0.24em;
+  color: #f8f7fc;
+  line-height: 1;
 }
 
-.foot-category-link {
-  margin-top: 16px;
+.footer-dot {
+  color: #cc7055;
+}
+
+.footer-tagline {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #a9a299;
+  max-width: 320px;
+  margin: 0 0 24px;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-socials a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #cfc9c0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.footer-socials a:hover {
+  background: #cc7055;
+  border-color: #cc7055;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* LINK COLUMNS */
+.footer-col-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #f8f7fc;
+  margin: 0 0 18px;
+}
+
+.footer-nav-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 14px;
+  gap: 12px;
 }
 
-.foot-category-link a {
-  color: #A5A19A;
+.footer-nav-list a {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  color: #a9a299;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+  width: fit-content;
+}
+
+.footer-nav-list a:hover {
+  color: #f8f7fc;
+  transform: translateX(3px);
+}
+
+/* VISIT US & JOURNAL COLUMN */
+.footer-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-contact-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  color: #c2bbb1;
+}
+
+.contact-key {
+  font-weight: 700;
+  color: #cc7055;
+  min-width: 16px;
+}
+
+.footer-journal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.journal-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #9b9389;
+}
+
+.journal-input-row {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 4px 6px 4px 12px;
+  transition: border-color 0.2s ease;
+}
+
+.journal-input-row:focus-within {
+  border-color: #cc7055;
+}
+
+.journal-input-row input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  color: #f8f7fc;
+}
+
+.journal-input-row input::placeholder {
+  color: #878077;
+}
+
+.journal-input-row button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: #cc7055;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.journal-input-row button:hover {
+  background: #b55d43;
+}
+
+.journal-confirmed {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  color: #d8b477;
+}
+
+/* BOTTOM COPYRIGHT ROW */
+.footer-bottom-bar {
+  padding-top: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  color: #878077;
+}
+
+.footer-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-legal-links a {
+  color: #9b9389;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.foot-category-link a:hover {
-  color: #C86D51;
+.footer-legal-links a:hover {
+  color: #f8f7fc;
 }
 
-.find-us {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .footer-main-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
 }
 
-.find-us span {
-  font-weight: 700;
-  font-size: 14px;
-  color: #C86D51;
-}
+@media (max-width: 600px) {
+  .furnova-footer {
+    padding: 56px 0 32px;
+  }
 
-.find-us div {
-  margin-left: 10px;
-  font-size: 14px;
-  color: #A5A19A;
-}
-
-.copyright-txt {
-  margin-top: 20px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 13px;
-  color: #7D7972;
+  .footer-main-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
 }
