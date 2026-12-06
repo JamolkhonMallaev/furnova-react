@@ -1,188 +1,515 @@
 .home-navbar {
-    width: 100%;
-    height: 760px;
-    display: flex;
-    background:
-      linear-gradient(90deg, rgba(22, 20, 18, 0.78) 0%, rgba(22, 20, 18, 0.42) 55%, rgba(22, 20, 18, 0.25) 100%),
-      url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=85');
-    background-size: cover;
-    background-position: center;
+  width: 100%;
+  height: 760px;
+  display: flex;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(22, 20, 18, 0.78) 0%,
+      rgba(22, 20, 18, 0.42) 55%,
+      rgba(22, 20, 18, 0.25) 100%
+    ),
+    url("https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center;
 }
 
 .home-navbar .navbar-container,
 .other-navbar .navbar-container {
-    margin-top: 40px;
+  margin-top: 40px;
 }
 
 .home-navbar .navbar-container .menu,
 .other-navbar .navbar-container .menu {
-    height: 56px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+  height: 56px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .furnova-brand-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
 }
 
 .furnova-brand-link .brand-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    object-fit: cover;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .furnova-brand-link .brand-wordmark {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    color: #FFFFFF;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #ffffff;
 }
 
 .furnova-brand-link .brand-dot {
-    color: #C86D51;
+  color: #c86d51;
 }
 
 .home-navbar .navbar-container .menu .links,
 .other-navbar .navbar-container .menu .links {
-    min-width: 640px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+  min-width: 640px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .home-navbar .navbar-container .menu .links .login-button,
 .other-navbar .navbar-container .menu .links .login-button {
-    background: #C86D51;
-    color: #FFFFFF;
-    border-radius: 8px;
-    padding: 8px 22px;
-    text-transform: none;
-    font-weight: 600;
+  background: #c86d51;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 8px 22px;
+  text-transform: none;
+  font-weight: 600;
 }
 
 .home-navbar .navbar-container .menu .user-avatar,
 .other-navbar .navbar-container .menu .user-avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #C86D51;
-    cursor: pointer;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #c86d51;
+  cursor: pointer;
 }
 
 .home-navbar a,
 .other-navbar a {
-    text-decoration: none;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
+  text-decoration: none;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .home-navbar .hover-line a,
 .other-navbar .hover-line a {
-    color: #F8F7F4;
-    z-index: 100;
+  color: #f8f7f4;
+  z-index: 100;
 }
 
 .home-navbar .underline,
 .other-navbar .underline {
-    display: block;
-    border-bottom: 2px solid #C86D51;
+  display: block;
+  border-bottom: 2px solid #c86d51;
 }
 
 .home-navbar .hover-line::after,
 .other-navbar .hover-line::after {
-    display: block;
-    content: "";
-    border-bottom: 2px solid #C86D51;
-    transform: scaleX(0);
-    transition: transform 250ms ease-in-out;
-    transform-origin: 0% 50%;
+  display: block;
+  content: "";
+  border-bottom: 2px solid #c86d51;
+  transform: scaleX(0);
+  transition: transform 250ms ease-in-out;
+  transform-origin: 0% 50%;
 }
 
 .home-navbar .hover-line:hover::after,
 .other-navbar .hover-line:hover::after {
-    transform: scaleX(1);
+  transform: scaleX(1);
 }
 
 .home-navbar .navbar-container .header-frame {
-    margin-top: 120px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+  margin-top: 120px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 }
 
 .home-navbar .navbar-container .header-frame .detail {
-    max-width: 620px;
-    display: flex;
-    flex-direction: column;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
 }
 
 .hero-kicker {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: #E8E1D5;
-    margin-bottom: 16px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #e8e1d5;
+  margin-bottom: 16px;
 }
 
 .home-navbar .navbar-container .header-frame .detail .head-main-txt {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 62px;
-    font-weight: 700;
-    line-height: 1.08;
-    color: #FFFFFF;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 1.08;
+  color: #ffffff;
 }
 
 .home-navbar .navbar-container .header-frame .detail .wel-txt {
-    margin-top: 18px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 18px;
-    font-weight: 400;
-    line-height: 1.6;
-    color: rgba(248, 247, 244, 0.88);
+  margin-top: 18px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(248, 247, 244, 0.88);
 }
 
 .home-navbar .navbar-container .header-frame .detail .service-txt {
-    margin-top: 14px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: #E8E1D5;
+  margin-top: 14px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #e8e1d5;
 }
 
 .home-navbar .navbar-container .detail .signup {
-    margin-top: 40px;
+  margin-top: 40px;
 }
 
 .home-navbar .navbar-container .detail .signup .signup-button {
-    padding: 14px 32px;
-    border-radius: 10px;
-    background: #C86D51;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: #FFFFFF;
+  padding: 14px 32px;
+  border-radius: 10px;
+  background: #c86d51;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #ffffff;
 }
 
 .other-navbar {
-    width: 100%;
-    height: 240px;
-    display: flex;
-    background:
-      linear-gradient(180deg, rgba(24, 22, 20, 0.84) 0%, rgba(24, 22, 20, 0.72) 100%),
-      url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1800&q=85');
-    background-size: cover;
-    background-position: center;
+  width: 100%;
+  height: 240px;
+  display: flex;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(24, 22, 20, 0.84) 0%,
+      rgba(24, 22, 20, 0.72) 100%
+    ),
+    url("https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center;
+}
+
+/* FURNOVA BASKET POPOVER */
+.furnova-basket-popover {
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  background: #ffffff;
+  color: #252525;
+  display: flex;
+  flex-direction: column;
+}
+
+.basket-popover-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid #e8e5e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.basket-popover-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #252525;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.basket-popover-count {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: #77736d;
+}
+
+.basket-clear-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1px solid #e8e5e0;
+  border-radius: 999px;
+  background: #f8f7fc;
+  color: #77736d;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.basket-clear-all-btn:hover {
+  border-color: #cc7055;
+  color: #cc7055;
+}
+
+/* Empty State */
+.basket-empty-state {
+  padding: 36px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.basket-empty-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #f4ede4;
+  color: #cc7055;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.basket-empty-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #252525;
+  margin: 0 0 6px;
+}
+
+.basket-empty-subtext {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #77736d;
+  margin-bottom: 18px;
+}
+
+.basket-explore-btn {
+  background-color: #cc7055 !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  padding: 8px 20px !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  box-shadow: none !important;
+}
+
+.basket-explore-btn:hover {
+  background-color: #b55d43 !important;
+}
+
+/* Item List */
+.basket-items-scroll {
+  max-height: 310px;
+  overflow-y: auto;
+  padding: 8px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.basket-item-row {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0ece5;
+}
+
+.basket-item-row:last-child {
+  border-bottom: none;
+}
+
+.basket-item-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+  background: #f8f7fc;
+  border: 1px solid #ece7df;
+  padding: 6px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.basket-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.basket-item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.basket-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.basket-item-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #252525;
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.basket-item-title:hover {
+  color: #cc7055;
+}
+
+.basket-item-delete {
+  border: none;
+  background: transparent;
+  color: #77736d;
+  padding: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+
+.basket-item-delete:hover {
+  color: #b84235;
+}
+
+.basket-item-unit {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11.5px;
+  color: #77736d;
+}
+
+.basket-item-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.basket-qty-box {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #e8e5e0;
+  border-radius: 8px;
+  background: #f8f7fc;
+  height: 28px;
+}
+
+.basket-qty-box button {
+  width: 26px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #252525;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.basket-qty-box button:hover {
+  color: #cc7055;
+}
+
+.basket-qty-box span {
+  min-width: 22px;
+  text-align: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.basket-item-total {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #d8b477;
+}
+
+/* Footer Summary */
+.basket-popover-footer {
+  padding: 16px 20px 20px;
+  background: #faf8f5;
+  border-top: 1px solid #e8e5e0;
+  border-radius: 0 0 18px 18px;
+}
+
+.basket-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.basket-summary-row span {
+  color: #77736d;
+}
+
+.basket-summary-row strong {
+  color: #252525;
+  font-weight: 600;
+}
+
+.basket-summary-divider {
+  height: 1px;
+  background: #e8e5e0;
+  margin: 10px 0;
+}
+
+.basket-summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.basket-summary-total span {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #252525;
+}
+
+.basket-summary-total strong {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #252525;
+}
+
+.basket-checkout-btn {
+  height: 42px;
+  background-color: #cc7055 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  box-shadow: 0 6px 16px rgba(204, 112, 85, 0.22) !important;
+}
+
+.basket-checkout-btn:hover {
+  background-color: #b55d43 !important;
 }

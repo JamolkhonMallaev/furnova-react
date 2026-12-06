@@ -1,182 +1,470 @@
 .help-page {
   width: 100%;
-  height: auto;
-  display: flex;
-  background: #f8f8ff;
+  min-height: 72vh;
+  background: #f8f7fc;
+  color: #252525;
+  padding: 44px 0 96px;
 }
 
-.help-page .help-container {
-  margin-top: 50px;
-  margin-bottom: 50px;
-  flex-direction: row;
+.help-container {
+  max-width: 1200px !important;
 }
 
-.help-page .help-menu {
+/* B. HELP NAVIGATION TABS */
+.help-tabs-wrapper {
   width: 100%;
-  height: 60px;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  border-bottom: 1px solid #f8f8ff;
+  border-bottom: 1px solid #e8e5e0;
+  margin-bottom: 36px;
 }
 
-.help-page .help-menu .table-list {
-  display: flex;
-  justify-content: space-between;
+.furnova-help-tabs {
+  max-width: 680px;
+  margin: 0 auto;
 }
 
-.help-page .css-1gsv261 {
-  width: 75%;
+.furnova-help-tabs .MuiTabs-indicator {
+  height: 2px;
+  background-color: #cc7055;
 }
 
-.help-page .css-heg063-MuiTabs-flexContainer {
-  justify-content: space-between;
-}
-
-.help-page .css-19kzrtu {
-  padding-top: 24px;
-}
-
-.help-page .help-main-content {
-  width: 100%;
-  height: 1000px;
-}
-
-.help-page .rules-box {
-  padding: 24px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: #f8f8ff;
-  border: 1px solid #ededed;
-  box-shadow: 0px 20px 30px rgba(25, 25, 46, 0.04);
-  border-radius: 8px;
-}
-
-.rules-box .rules-frame {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.rules-box .rules-frame p {
-  border-bottom: 1px solid #dddddd;
-  color: #000000;
-  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
-  font-weight: 400;
-  font-size: 1rem;
-  letter-spacing: 0.00938em;
-}
-
-.help-page .accordion-menu {
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.help-page .admin-letter-box {
-  padding: 60px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: #f8f8ff;
-  border: 1px solid #ededed;
-  box-shadow: 0px 20px 30px rgba(25, 25, 46, 0.04);
-  border-radius: 8px;
-}
-
-.help-page .admin-letter-box .admin-letter-container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.help-page .admin-letter-container .admin-letter-frame {
-  margin-top: 30px;
-  display: flex;
-  flex-direction: column;
-}
-
-.help-page .admin-letter-frame span {
-  font-family: "ABeeZee";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 24px;
-  line-height: 28px;
-  color: #140342;
-}
-
-.help-page .admin-letter-frame p {
-  margin-top: 20px;
-  font-family: "Sedan";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.help-page .admin-letter-container .admin-letter-frame {
-  display: flex;
-  flex-direction: column;
-}
-
-.help-page .admin-letter-frame .admin-input-box {
-  margin-top: 30px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.help-page .admin-letter-frame .admin-input-box label {
-  font-family: "Verdana";
-  font-style: normal;
+.furnova-help-tabs .MuiTab-root {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
   font-weight: 700;
-  font-size: 16px;
-  line-height: 19px;
-  color: #140342;
+  letter-spacing: 0.14em;
+  color: #77736d;
+  min-height: 52px;
+  transition: color 0.2s ease;
 }
 
-.help-page .admin-letter-frame .admin-input-box input {
-  margin-top: 10px;
-  padding: 20px;
-  width: 100%;
-  height: 60px;
-  display: flex;
-  background: #f8f8ff;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  font-family: "Verdana";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
+.furnova-help-tabs .MuiTab-root:hover {
+  color: #252525;
 }
 
-.help-page .admin-letter-frame .admin-input-box textarea {
-  margin-top: 10px;
-  padding: 20px;
+.furnova-help-tabs .MuiTab-root.Mui-selected {
+  color: #cc7055;
+}
+
+.help-main-content {
   width: 100%;
-  height: 150px;
+}
+
+/* 4. TERMS SECTION */
+.furnova-terms-card {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e8e5e0;
+  border-radius: 16px;
+  padding: 16px 36px;
+  box-shadow: 0 10px 30px rgba(37, 37, 37, 0.03);
+}
+
+.terms-rows-list {
   display: flex;
-  background: #f8f8ff;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  font-family: "Verdana";
-  font-style: normal;
-  font-weight: 400;
+  flex-direction: column;
+}
+
+.terms-row-item {
+  padding: 22px 4px;
+  border-bottom: 1px solid #e8e5e0;
+}
+
+.terms-row-item:last-child {
+  border-bottom: none;
+}
+
+.terms-row-item p {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
+  line-height: 1.7;
+  color: #252525;
+}
+
+/* 5. FAQ SECTION */
+.furnova-faq-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.faq-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.help-section-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #252525;
+  margin: 0 0 6px;
+}
+
+.help-section-subtext {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #77736d;
+  margin: 0;
+}
+
+.faq-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #ffffff;
+  border: 1px solid #e8e5e0;
+  border-radius: 999px;
+  min-width: 280px;
+}
+
+.faq-search-box:focus-within {
+  border-color: #cc7055;
+}
+
+.faq-search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  color: #252525;
+}
+
+.faq-category-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.faq-category-pill {
+  padding: 8px 16px;
+  border: 1px solid #e8e5e0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #77736d;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.faq-category-pill:hover {
+  border-color: #cc7055;
+  color: #252525;
+}
+
+.faq-category-pill.active {
+  background: #cc7055;
+  border-color: #cc7055;
+  color: #ffffff;
+}
+
+.furnova-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.furnova-faq-accordion {
+  background: #ffffff !important;
+  border: 1px solid #e8e5e0 !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.furnova-faq-accordion::before {
+  display: none;
+}
+
+.furnova-faq-accordion.Mui-expanded {
+  border-color: #cc7055 !important;
+}
+
+.furnova-faq-accordion .MuiAccordionSummary-root {
+  padding: 8px 22px;
+}
+
+.faq-summary-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.faq-item-tag {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #cc7055;
+}
+
+.faq-question-text {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #252525;
+}
+
+.furnova-faq-accordion .MuiAccordionDetails-root {
+  padding: 0 22px 20px;
+  border-top: 1px solid #f2efe9;
+}
+
+.faq-answer-text {
+  margin: 14px 0 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #77736d;
+}
+
+.help-empty-box {
+  background: #ffffff;
+  border: 1px dashed #e8e5e0;
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.help-empty-box p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  color: #77736d;
+  margin: 0 0 14px;
+}
+
+.help-outline-btn {
+  border-color: #cc7055 !important;
+  color: #cc7055 !important;
+  border-radius: 999px !important;
+  text-transform: none !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* 6. CONTACT SECTION */
+.furnova-contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.2fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-info-card,
+.contact-form-card {
+  background: #ffffff;
+  border: 1px solid #e8e5e0;
+  border-radius: 18px;
+  padding: 32px 34px;
+  box-shadow: 0 10px 30px rgba(37, 37, 37, 0.03);
+}
+
+.contact-eyebrow {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #cc7055;
+  margin-bottom: 6px;
+}
+
+.contact-details-list {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.contact-detail-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #f5efe7;
+  color: #cc7055;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detail-label {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #77736d;
+  margin-bottom: 2px;
+}
+
+.contact-detail-row strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #252525;
+}
+
+.contact-showroom-note {
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #e8e5e0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #77736d;
+}
+
+.contact-form-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #252525;
+  margin: 0 0 6px;
+}
+
+.contact-form-subtitle {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  color: #77736d;
+  margin: 0 0 22px;
+}
+
+.furnova-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.furnova-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.furnova-field label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #252525;
+}
+
+.furnova-field input,
+.furnova-field select,
+.furnova-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e8e5e0;
+  border-radius: 10px;
+  background: #f8f7fc;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  color: #252525;
+  outline: none;
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.furnova-field input:focus,
+.furnova-field select:focus,
+.furnova-field textarea:focus {
+  border-color: #cc7055;
+  background: #ffffff;
+}
+
+.furnova-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field-error {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  color: #b84235;
+}
+
+.contact-submit-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.furnova-submit-btn {
+  background-color: #cc7055 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  padding: 11px 24px !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+
+.furnova-submit-btn:hover {
+  background-color: #b55d43 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .furnova-contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .help-page {
+    padding: 28px 0 72px;
+  }
+
+  .furnova-terms-card {
+    padding: 8px 20px;
+  }
+
+  .contact-info-card,
+  .contact-form-card {
+    padding: 24px 20px;
+  }
+
+  .contact-form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-search-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .furnova-submit-btn {
+    width: 100%;
+  }
 }

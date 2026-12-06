@@ -1,755 +1,853 @@
 .products-page {
-  position: relative;
   width: 100%;
-  height: auto;
-  background: #f8f8ff;
+  background: #f8f7fc;
+  color: #252525;
 }
 
-/** Products **/
-
-.products-page .products {
+.products {
   width: 100%;
-  height: auto;
-  display: flex;
-  background: #f8f8ff;
-  display: flex;
-  flex-direction: column;
+  padding: 56px 0 0;
+  background: #f8f7fc;
 }
 
-.products-page .products .avatar-big-box {
-  position: relative;
-  width: 100%;
-  height: auto;
+/* A. PAGE HEADER */
+.furnova-products-header {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.products-page .products .top-text {
-  position: relative;
-  width: 100%;
-  height: 43px;
-  margin-top: 80px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
 }
 
-.products-page .products .top-text p {
-  position: relative;
-  margin-left: 380px;
-  font-family: "Dancing Script";
-  font-style: normal;
+.furnova-collection-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 42px;
   font-weight: 700;
-  font-size: 36px;
-  line-height: 43px;
-  color: #343434;
+  line-height: 1.1;
+  color: #252525;
+  margin: 0;
 }
 
-.products-page .products .single-search-big-box {
-  position: relative;
-  width: 337px;
-  height: 33px;
+.furnova-search-bar {
   display: flex;
-  flex-direction: row;
   align-items: center;
-  background: #fffcfc;
-  border: 1px solid #f8f8ff;
-  box-shadow: 0px 4px 4px rgba(213, 213, 213, 0.25);
-  border-radius: 18.5px;
-  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e6dfd5;
+  border-radius: 999px;
+  padding: 5px 6px 5px 20px;
+  box-shadow: 0 8px 24px rgba(37, 37, 37, 0.05);
+  width: 100%;
+  max-width: 390px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.products-page .products .single-search-form {
+.furnova-search-bar:focus-within {
+  border-color: #cc7055;
+  box-shadow: 0 10px 28px rgba(204, 112, 85, 0.12);
+}
+
+.furnova-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  color: #252525;
+  min-width: 0;
+}
+
+.furnova-search-input::placeholder {
+  color: #77736d;
+}
+
+.furnova-search-btn {
+  background-color: #cc7055 !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  padding: 8px 20px !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+}
+
+.furnova-search-btn:hover {
+  background-color: #b55d43 !important;
+}
+
+/* B. SORTING CONTROLS */
+.furnova-products-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 28px;
+}
+
+.furnova-sort-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.furnova-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 999px;
+  background: #e9dfd0;
+  color: #252525;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.furnova-sort-btn:hover {
+  background: #dfd1bd;
+}
+
+.furnova-sort-btn.active {
+  background: #cc7055;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(204, 112, 85, 0.28);
+}
+
+/* C & D. SIDEBAR + GRID LAYOUT */
+.furnova-products-body {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* C. VERTICAL CATEGORY SIDEBAR */
+.furnova-category-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 24px;
+}
+
+.furnova-category-tab {
+  width: 48px;
+  padding: 18px 0;
+  border: none;
+  border-radius: 14px;
+  background: #e9dfd0;
+  color: #252525;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 37, 37, 0.04);
+  transition: all 0.22s ease;
+}
+
+.furnova-category-tab span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+.furnova-category-tab:hover {
+  background: #dfd1bd;
+  transform: translateY(-1px);
+}
+
+.furnova-category-tab.active {
+  background: #cc7055;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(204, 112, 85, 0.28);
+}
+
+/* D. PRODUCTS GRID */
+.furnova-grid-area {
+  min-width: 0;
+}
+
+.furnova-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.furnova-product-card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #eee9e1;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(37, 37, 37, 0.04);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.furnova-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(37, 37, 37, 0.09);
+}
+
+.furnova-card-media {
   position: relative;
   width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  padding: 22px;
+  box-sizing: border-box;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  justify-content: space-between;
-}
-
-.products-page .products .single-search-input {
-  position: relative;
-  width: 225px;
-  height: 30px;
-  margin-left: 5px;
-  margin-right: 5px;
-  padding-left: 10px;
-  display: flex;
-  border: none;
-  border-radius: 10px 0px 0px 10px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.products-page .products .single-button-search {
-  position: relative;
-  width: 100px;
-  height: 33px;
-  color: #d7b586;
-  display: flex;
-  border-radius: 18px;
-  background: #343434;
-}
-
-.products-page .products .prev-btn,
-.products .next-btn {
-  width: 10%;
-  height: 147px;
-  display: flex;
   justify-content: center;
-  align-items: center;
-}
-
-.products-page .products .restaurant-avatars-wrapper {
-  width: 90%;
-  height: 147px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
+  border-bottom: 1px solid #f4f0ea;
   overflow: hidden;
 }
 
-.products-page .products .restaurant-avatars-wrapper .restaurant-avatars {
-  width: 108px;
+.furnova-card-img {
+  width: 100%;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  object-fit: contain;
+  transition: transform 0.35s ease;
 }
 
-.products-page .products .restaurant-avatars img {
-  width: 108px;
-  height: 108px;
+.furnova-product-card:hover .furnova-card-img {
+  transform: scale(1.05);
+}
+
+.furnova-size-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #e57a3c;
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.furnova-quick-cart-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-}
-
-.products-page .products .restaurant-avatars span {
-  margin-top: 14px;
-  font-family: "Solway";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 14px;
-  color: #fffcfc;
-}
-
-.products-page .products .product-wrapper {
-  margin-left: 25px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-}
-
-.products .product-wrapper .no-data {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-transform: capitalize;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 34px;
-  color: #e3c08d;
-}
-
-.products-page .products .product-card {
-  margin-top: 40px;
-  margin-right: 24px;
-  width: 270px;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.products-page .products .product-card .product-img {
-  position: relative;
-  width: 273px;
-  height: 275px;
-  background-size: cover;
-  border-radius: 0px 50px 0px 0px;
-}
-
-.products-page .products .product-img .product-sale {
-  margin: 10px;
-  width: 90px;
-  height: 30px;
+  border: 1px solid #e9dfd0;
+  background: #ffffff;
+  color: #252525;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ff9200;
-  box-shadow: 4px 6px 20px #0000001a;
-  border-radius: 25px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 12px;
-  line-height: 21px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: all 0.2s ease;
+}
+
+.furnova-product-card:hover .furnova-quick-cart-btn,
+.furnova-quick-cart-btn:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.furnova-quick-cart-btn:hover {
+  background: #cc7055;
+  border-color: #cc7055;
   color: #ffffff;
 }
 
-.products-page .products .product-card .product-desc {
-  width: 90%;
+.furnova-card-info {
+  padding: 18px 20px 22px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-}
-
-.products-page .products .product-desc .product-title {
-  margin-top: 10px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 30px;
-}
-
-.products-page .products .product-desc .product-desc {
-  margin-top: 2px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 36px;
-  color: #e3c08d;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-}
-
-.products-page .products .product-img:before {
-  border-radius: 0px 50px 0px 0px;
-  content: "";
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 2;
-}
-
-.products-page .products .product-img:hover:before {
-  border-radius: 0px 50px 0px 0px;
-  opacity: 1;
-}
-
-.products-page .products .product-img img {
-  position: absolute;
-  display: block;
-  max-width: 100%;
-  height: auto;
-  z-index: 1;
-}
-
-.products-page .products .shop-btn {
-  position: absolute;
-  padding: 20px;
-  top: 217px;
-  width: 64px;
-  height: 46px;
-  left: 105px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  cursor: pointer;
-  z-index: 3;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  background: rgb(198 0 255 / 66%);
-  border: 2px solid #d7b686;
-  border-radius: 10px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 10px;
-  line-height: 15px;
-  color: #f8f8ff;
-}
-
-.products-page .products .product-img:hover .shop-btn {
-  opacity: 1;
-}
-
-.products-page .products .product-img:hover .view-btn {
-  opacity: 1;
-}
-
-.products-page .products .view-btn {
-  position: absolute;
-  top: 223px;
-  padding: 5px;
-  min-width: 40px;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  cursor: pointer;
-  z-index: 3;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  background: rgba(0, 0, 0, 0.4);
-  border-radius: 50%;
-}
-
-.products-page .products .pagination-section {
-  position: relative;
-  width: 100%;
-  margin-top: 30px;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-}
-
-.products-page .products .brands-logo {
-  margin-top: 60px;
-  width: 100%;
-  height: 630px;
-  display: flex;
-  background-color: #0d1518;
-}
-
-.products-page .products .brands-logo .family-brands {
-  padding-top: 70px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.products-page .products .brands-logo .family-brands .brand-list {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
   justify-content: space-between;
+  flex: 1;
+  gap: 10px;
 }
 
-.products-page .products .brands-logo .category-title {
-  font-family: "Dancing Script";
-  font-style: normal;
+.furnova-card-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
   font-weight: 700;
-  font-size: 36px;
-  line-height: 43px;
-  color: #d7b686;
-}
-
-.products-page .products .brands-logo .review-box {
-  margin-top: 40px;
-  width: 260px;
-  height: 350px;
-  display: flex;
-  object-fit: fill;
-  box-shadow: 0px -1px 13px 5px #bab2e3c4;
-  border-radius: 20px;
-}
-
-.products-page .products .brands-logo .review-box img {
-  border-radius: 20px;
-}
-
-.products-page .products .brands-logo .review-img {
-  width: 110px;
-  height: 110px;
-  filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
-  border-radius: 37px;
-}
-
-.products-page .products .brands-logo .review-name {
-  margin-top: 10px;
-  font-family: "Commissioner";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 30px;
-  line-height: 36px;
-  color: #08090d;
-}
-
-.products-page .products .brands-logo .review-stars {
-  margin-top: 10px;
-  width: 149px;
-  height: 24px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.products-page .products .brands-logo .review-prof {
-  font-family: "Commissioner";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 36px;
-  color: #a1a1a1;
-}
-
-.products-page .products .brands-logo .review-desc {
-  margin-top: 10px;
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-  color: #616164;
-}
-
-.products-page .products .brands-logo .about-left {
-  width: 50%;
-  height: auto;
-  display: flex;
-  align-items: flex-end;
-  border-radius: 0px 50px 0px 0px;
-  background-size: cover;
-  background-position: center;
-}
-
-.products-page .products .address {
-  margin-bottom: 60px;
-  height: auto;
-  background: #f8f8ff;
-}
-
-.products-page .products .address .address-area {
-  margin-top: 60px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.products-page .products .address .title {
-  font-family: "Dancing Script";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 36px;
-  line-height: 43px;
-}
-
-.products-page .products .about-left .about-left-desc {
-  padding: 20px;
-  width: 100%;
-  height: 329px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  background: linear-gradient(0deg, #000000 0%, rgba(0, 0, 0, 0) 90.88%);
-}
-
-.products-page .products .about-left-desc span {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 28px;
-  line-height: 42px;
-  color: #f8f8ff;
-}
-
-.products-page .products .brands-logo .about-right {
-  margin-left: 20px;
-  width: 50%;
-  height: 480px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.products-page .products .about-left-desc p {
-  margin-top: 10px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 26px;
-  color: #d4d4d4;
-}
-
-.products-page .products .about-right .about-right-img {
-  width: 160px;
-  height: 140px;
-  left: 763px;
-  top: 3653px;
-  display: flex;
-  border-radius: 0px 50px 0px 0px;
-  background: url("https://i0.wp.com/educationplanetonline.com/wp-content/uploads/2022/03/Culinary-Schools-in-Europe-1.jpg");
-  background-size: cover;
-  background-position: center;
-}
-
-.products-page .products .about-right .about-right-desc {
-  padding-bottom: 5px;
-  margin-left: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-
-.products-page .products .about-right-desc span {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 30px;
-  color: #f8f8ff;
-}
-
-.products-page .products .about-right-desc p {
-  margin-top: 10px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 26px;
-  color: #d4d4d4;
-}
-
-.products-page .products .swiper-wrapper {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.products-page .products .dishes-filter-section {
-  margin-top: 65px;
-  width: 90%;
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-}
-
-.products-page .products .dishes-filter-box {
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.products-page .products .dishes-filter-box .order {
-  margin-right: 20px;
-}
-
-.products-page .products .list-category-section {
-  width: 100%;
-  min-height: 600px;
-  display: flex;
-  flex-direction: row;
-}
-
-.products-page .products .product-category {
-  margin-top: 60px;
-  width: 50px;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.products-page .product-category .category-main {
-  display: flex;
-  flex-direction: row;
-  justify-content: end;
-  transform: rotate(-90deg); /* Standard CSS property */
-  -moz-transform: rotate(-90deg); /* Firefox */
-  -ms-transform: rotate(-90deg); /* Edge */
-  -o-transform: rotate(-90deg); /* Opera */
-  -webkit-transform: rotate(-90deg);
-}
-
-.products-page .product-category .category-main button {
-  min-width: auto;
-  margin-right: 10px;
-}
-
-.products-page .products .css-1p7b7rs-MuiBadge-badge {
-  position: absolute;
-  top: 26%;
-  right: 15%;
-}
-
-/** ChosenProduct **/
-
-.products-page .chosen-product {
-  position: relative;
-  width: 100%;
-  height: auto;
-  background: #f8f8ff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.products-page .chosen-product .product-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  margin-top: 80px;
-  margin-bottom: 150px;
-}
-
-.products-page .chosen-product .chosen-product-slider {
-  width: 48%;
-  height: 480px;
-  background: #ffffff;
-  box-shadow: 9px 13px 14px 5px rgba(0, 0, 0, 0.25),
-    inset -1px 2px 10px 3px rgba(0, 0, 0, 0.25);
-  border-radius: 16px;
+  line-height: 1.3;
+  color: #252525;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.products-page .chosen-product .chosen-product-slider .swiper-area {
-  --swiper-navigation-color: #fff;
-  --swiper-pagination-color: #fff;
-  width: 100%;
-  height: 1020px;
+.furnova-card-price {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #d8b477;
 }
 
-.products-page
-  .chosen-product
-  .chosen-product-slider
-  .swiper-area
-  .slider-image {
-  width: 100%;
-  height: 100%;
-}
-
-.products-page .chosen-product .chosen-product-info {
-  padding: 30px 40px;
-  width: 49%;
-  height: 480px;
-  display: flex;
+/* LOADING & EMPTY STATES */
+.furnova-state-box {
   background: #ffffff;
-  box-shadow: 9px 13px 14px 5px rgba(0, 0, 0, 0.25),
-    inset -1px 2px 10px 3px rgba(0, 0, 0, 0.25);
-  border-radius: 16px;
-}
-
-.products-page .chosen-product .chosen-product-info .info-box {
-  width: 100%;
-  height: auto;
+  border: 1px dashed #dfd7cb;
+  border-radius: 18px;
+  padding: 64px 24px;
+  text-align: center;
   display: flex;
   flex-direction: column;
-}
-
-.products-page .chosen-product .info-box .product-name {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 30px;
-  line-height: 36px;
-  color: #000000;
-}
-
-.products-page .chosen-product .info-box .resto-name {
-  margin-top: 16px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 17px;
-  line-height: 15px;
-  color: #979797;
-}
-
-.products-page .chosen-product .info-box .rating-box {
-  margin-top: 20px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 
-.products-page .chosen-product .rating-box .star-box {
-  width: auto;
-  height: auto;
+.furnova-state-box h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 26px;
+  margin: 0;
+  color: #252525;
+}
+
+.furnova-state-box p {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  color: #77736d;
+  margin: 0;
+}
+
+.furnova-reset-btn {
+  margin-top: 8px !important;
+  border-color: #cc7055 !important;
+  color: #cc7055 !important;
+  border-radius: 999px !important;
+  text-transform: none !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* E. PAGINATION */
+.furnova-pagination-wrap {
+  margin-top: 48px;
+  margin-bottom: 64px;
   display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
-.products-page .chosen-product .rating-box .evaluation-box {
-  width: auto;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
-.products-page .chosen-product .rating-box .evaluation-box .product-view {
-  display: flex;
-  align-items: center;
-}
-
-.products-page .chosen-product .info-box .product-desc {
-  height: 112px;
-  margin-top: 30px;
-  margin-bottom: 30px;
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 18px;
-  line-height: 22px;
-  color: #000000;
-}
-
-.products-page .chosen-product .info-box .product-price {
-  margin-top: 20px;
-  margin-bottom: 20px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.products-page .chosen-product .product-price span {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-size: 25px;
-  line-height: 22px;
-  color: #000000;
-}
-
-.products-page .chosen-product .button-box {
-  width: 100%;
-  height: auto;
-  display: flex;
-  align-items: center;
   justify-content: center;
 }
 
-.products-page .chosen-product .button-box button {
-  width: 230px;
-  height: 44px;
-  font-family: "Poppins";
-  font-style: normal;
+.furnova-pagination .MuiPaginationItem-root {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
   font-weight: 600;
-  font-size: 15px;
-  line-height: 22px;
-  color: #f8f8ff;
+  color: #252525;
+  border-radius: 50%;
+  min-width: 38px;
+  height: 38px;
 }
 
-.products-page .chosen-product .title {
-  font-family: "Dancing Script";
-  font-style: normal;
+.furnova-pagination .MuiPaginationItem-root.Mui-selected {
+  background-color: #cc7055 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 14px rgba(204, 112, 85, 0.3);
+}
+
+.furnova-pagination .MuiPaginationItem-root:hover {
+  background-color: #e9dfd0;
+}
+
+/* PARTNER ATELIERS & SHOWROOM SECTIONS */
+.brands-logo {
+  padding: 64px 0;
+  background: #f2ede5;
+}
+
+.brands-logo .category-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
   font-weight: 700;
+  text-align: center;
+  color: #252525;
+  margin-bottom: 32px;
+}
+
+.brands-logo .brand-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.brands-logo .review-box {
+  height: 190px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(37, 37, 37, 0.06);
+}
+
+.brands-logo .review-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.address {
+  padding: 72px 0 88px;
+  background: #f8f7fc;
+}
+
+.address .address-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.address .title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: #252525;
+}
+
+/* CHOSEN PRODUCT DETAIL PAGE */
+.chosen-product {
+  width: 100%;
+  padding: 44px 0 96px;
+  background: #f8f7fc;
+  color: #252525;
+}
+
+.chosen-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.chosen-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #e4ddd2;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #252525;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chosen-back-btn:hover {
+  border-color: #cc7055;
+  color: #cc7055;
+}
+
+.chosen-breadcrumb-trail {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  color: #77736d;
+}
+
+.chosen-breadcrumb-trail strong {
+  color: #252525;
+}
+
+.chosen-product-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.95fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Gallery */
+.chosen-gallery-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.chosen-main-stage {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #eee9e1;
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 12px 32px rgba(37, 37, 37, 0.04);
+}
+
+.chosen-main-swiper .swiper-button-next,
+.chosen-main-swiper .swiper-button-prev {
+  color: #cc7055;
+  transform: scale(0.75);
+}
+
+.chosen-stage-img {
+  width: 100%;
+  height: 440px;
+  object-fit: contain;
+  display: block;
+}
+
+.chosen-thumbs-swiper {
+  width: 100%;
+}
+
+.chosen-thumb-slide {
+  background: #ffffff;
+  border: 2px solid #eee9e1;
+  border-radius: 14px;
+  padding: 8px;
+  height: 84px !important;
+  box-sizing: border-box;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: all 0.2s ease;
+}
+
+.chosen-thumb-slide.swiper-slide-thumb-active,
+.chosen-thumb-slide:hover {
+  border-color: #cc7055;
+  opacity: 1;
+}
+
+.chosen-thumb-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Spec Panel */
+.chosen-spec-panel {
+  background: #ffffff;
+  border: 1px solid #eee9e1;
+  border-radius: 22px;
+  padding: 34px 36px;
+  box-shadow: 0 12px 32px rgba(37, 37, 37, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chosen-spec-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.chosen-collection-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e9dfd0;
+  color: #252525;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.chosen-views-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  color: #77736d;
+}
+
+.chosen-product-title {
+  font-family: "Cormorant Garamond", serif;
   font-size: 36px;
-  line-height: 43px;
-  margin-top: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #252525;
+  margin: 0;
+}
+
+.chosen-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chosen-atelier-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  color: #77736d;
+}
+
+.chosen-price-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #faf7f2;
+  border: 1px solid #eee6da;
+  border-radius: 14px;
+}
+
+.chosen-price-value {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: #d8b477;
+  line-height: 1;
+}
+
+.chosen-stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chosen-stock-badge.in-stock {
+  background: #edf5ef;
+  color: #2f6b43;
+}
+
+.chosen-stock-badge.out-of-stock {
+  background: #fdf1ef;
+  color: #a64438;
+}
+
+.chosen-description {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #55514b;
+  margin: 0;
+}
+
+.chosen-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.chosen-meta-item {
+  padding: 12px 14px;
+  background: #f8f7fc;
+  border: 1px solid #ece7df;
+  border-radius: 12px;
+}
+
+.chosen-meta-item span {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #77736d;
+  margin-bottom: 4px;
+}
+
+.chosen-meta-item strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #252525;
+}
+
+.chosen-purchase-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.chosen-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #dfd7cb;
+  border-radius: 12px;
+  background: #ffffff;
+  height: 48px;
+}
+
+.chosen-qty-stepper button {
+  width: 40px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #252525;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.chosen-qty-stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.chosen-qty-stepper span {
+  min-width: 32px;
+  text-align: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.chosen-add-btn {
+  flex: 1;
+  height: 48px;
+  background-color: #cc7055 !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  box-shadow: 0 8px 20px rgba(204, 112, 85, 0.25) !important;
+}
+
+.chosen-add-btn:hover {
+  background-color: #b55d43 !important;
+}
+
+.chosen-assurances {
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid #eee9e1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.assurance-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  color: #55514b;
+}
+
+.assurance-item svg {
+  color: #cc7055;
+}
+
+@media (max-width: 960px) {
+  .chosen-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chosen-stage-img {
+    height: 340px;
+  }
+}
+
+@media (max-width: 600px) {
+  .chosen-spec-panel {
+    padding: 24px 20px;
+  }
+
+  .chosen-product-title {
+    font-size: 28px;
+  }
+
+  .chosen-purchase-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .chosen-qty-stepper {
+    justify-content: space-between;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .furnova-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .brands-logo .brand-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chosen-product .product-container {
+    flex-direction: column;
+  }
+
+  .chosen-product .chosen-product-slider,
+  .chosen-product .chosen-product-info {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .furnova-collection-title {
+    font-size: 34px;
+  }
+
+  .furnova-search-bar {
+    max-width: 100%;
+  }
+
+  .furnova-products-toolbar {
+    justify-content: flex-start;
+  }
+
+  .furnova-products-body {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .furnova-category-sidebar {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  .furnova-category-tab {
+    width: auto;
+    padding: 10px 16px;
+    border-radius: 999px;
+  }
+
+  .furnova-category-tab span {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .furnova-products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .furnova-quick-cart-btn {
+    opacity: 1;
+    transform: none;
+  }
 }

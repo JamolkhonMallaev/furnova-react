@@ -1,13 +1,13 @@
-import React, { ChangeEvent, useEffect, useState } from "react";
-import { Box, Button, Container, Stack } from "@mui/material";
+import React, { ChangeEvent, useEffect, useMemo, useState } from "react";
+import { Box, Button, CircularProgress, Container } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
-import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
-import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
-import Badge from "@mui/material/Badge";
-import Pagination from "@mui/material/Pagination";
-import PaginationItem from "@mui/material/PaginationItem";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import NorthIcon from "@mui/icons-material/North";
+import SouthIcon from "@mui/icons-material/South";
+import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
+import Pagination from "@mui/material/Pagination";
+import PaginationItem from "@mui/material/PaginationItem";
 import { Dispatch } from "@reduxjs/toolkit";
 import { useDispatch, useSelector } from "react-redux";
 import { Product, ProductInquiry } from "../../../lib/types/product";
@@ -19,10 +19,12 @@ import { ProductCollection } from "../../../lib/enums/product.enum";
 import { serverApi } from "../../../lib/config";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
+import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 
 const actionDispatch = (dispatch: Dispatch) => ({
   setProducts: (data: Product[]) => dispatch(setProducts(data)),
 });
+
 const productsRetriever = createSelector(retrieveProducts, (products) => ({
   products,
 }));
@@ -31,338 +33,416 @@ interface ProductsProps {
   onAdd: (item: CartItem) => void;
 }
 
-export default function Products(props: ProductsProps) {
-  const { onAdd } = props;
+interface CategoryItem {
+  label: string;
+  value: ProductCollection;
+}
+
+const COLLECTION_RECORD = ProductCollection as Record<
+  string,
+  ProductCollection
+>;
+
+const CATEGORY_ITEMS: CategoryItem[] = [
+  { label: "SOFAS", value: ProductCollection.SOFA },
+  { label: "CHAIRS", value: ProductCollection.CHAIR },
+  { label: "TABLES", value: ProductCollection.TABLE },
+  { label: "LIGHTING", value: ProductCollection.LIGHTING },
+  ...(COLLECTION_RECORD.WARDROBE
+    ? [{ label: "WARDROBES", value: COLLECTION_RECORD.WARDROBE }]
+    : []),
+  { label: "OTHERS", value: ProductCollection.OTHER },
+];
+
+export default function Products({ onAdd }: ProductsProps) {
   const { setProducts } = actionDispatch(useDispatch());
   const { products } = useSelector(productsRetriever);
+  const history = useHistory();
+
   const [productSearch, setProductSearch] = useState<ProductInquiry>({
     page: 1,
-    limit: 8,
+    limit: 9,
     order: "createdAt",
     productCollection: ProductCollection.SOFA,
     search: "",
   });
   const [searchText, setSearchText] = useState<string>("");
-  const history = useHistory();
+  const [priceAsc, setPriceAsc] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    const product = new ProductService();
-    product
+    let isMounted = true;
+    setLoading(true);
+    setErrorMsg(null);
+
+    const productService = new ProductService();
+    productService
       .getProducts(productSearch)
-      .then((data) => setProducts(data))
-      .catch((err) => console.error(err));
+      .then((data) => {
+        if (!isMounted) return;
+        setProducts(data || []);
+      })
+      .catch((err) => {
+        console.error(err);
+        if (!isMounted) return;
+        setErrorMsg("Unable to load collection pieces right now.");
+      })
+      .finally(() => {
+        if (isMounted) setLoading(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, [productSearch]);
 
+  // Reset search automatically when input is cleared
   useEffect(() => {
-    if (searchText === "") {
-      productSearch.search = "";
-      setProductSearch({ ...productSearch });
+    if (searchText === "" && productSearch.search !== "") {
+      setProductSearch((prev) => ({ ...prev, page: 1, search: "" }));
     }
-  }, [searchText]);
+  }, [searchText, productSearch.search]);
+
+  const displayedProducts = useMemo(() => {
+    const list = [...(products || [])];
+    if (productSearch.order === "productPrice") {
+      list.sort((a, b) =>
+        priceAsc
+          ? a.productPrice - b.productPrice
+          : b.productPrice - a.productPrice,
+      );
+    }
+    return list;
+  }, [products, productSearch.order, priceAsc]);
 
   const searchCollectionHandler = (collection: ProductCollection) => {
-    productSearch.page = 1;
-    productSearch.productCollection = collection;
-    setProductSearch({ ...productSearch });
+    setProductSearch((prev) => ({
+      ...prev,
+      page: 1,
+      productCollection: collection,
+    }));
   };
 
   const searchOrderHandler = (order: string) => {
-    productSearch.page = 1;
-    productSearch.order = order;
-    setProductSearch({ ...productSearch });
+    if (order === "productPrice" && productSearch.order === "productPrice") {
+      setPriceAsc((prev) => !prev);
+      return;
+    }
+    if (order === "productPrice") {
+      setPriceAsc(true);
+    }
+    setProductSearch((prev) => ({
+      ...prev,
+      page: 1,
+      order,
+    }));
   };
 
   const searchProductHandler = () => {
-    productSearch.search = searchText;
-    setProductSearch({ ...productSearch });
+    setProductSearch((prev) => ({
+      ...prev,
+      page: 1,
+      search: searchText.trim(),
+    }));
   };
 
-  const paginationHandler = (e: ChangeEvent<any>, value: number) => {
-    productSearch.page = value;
-    setProductSearch({ ...productSearch });
+  const paginationHandler = (_e: ChangeEvent<unknown>, value: number) => {
+    setProductSearch((prev) => ({ ...prev, page: value }));
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const chooseFurnitureHandler = (id: string) => {
     history.push(`/products/${id}`);
   };
 
+  const handleQuickAdd = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    product: Product,
+  ) => {
+    e.stopPropagation();
+    onAdd({
+      _id: product._id,
+      quantity: 1,
+      name: product.productName,
+      price: product.productPrice,
+      image: product.productImages?.[0] || "",
+    });
+    sweetTopSmallSuccessAlert("Added to basket", 600).then();
+  };
+
+  const hasNextPage = (products?.length || 0) >= productSearch.limit;
+  const totalPages = hasNextPage
+    ? productSearch.page + 1
+    : Math.max(1, productSearch.page);
+
   return (
-    <div className={"products"}>
-      <Container>
-        <Stack flexDirection={"column"} alignItems={"center"}>
-          <Stack className={"avatar-big-box"}>
-            <Stack className={"top-text"}>
-              <p>FURNOVA Collection</p>
-              <Stack className={"single-search-big-box"}>
-                <input
-                  type={"search"}
-                  className={"single-search-input"}
-                  name={"singleResearch"}
-                  placeholder={"Search furniture..."}
-                  value={searchText}
-                  onChange={(e) => setSearchText(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") searchProductHandler();
-                  }}
-                />
-                <Button
-                  className={"single-button-search"}
-                  variant="contained"
-                  endIcon={<SearchIcon />}
-                  onClick={searchProductHandler}
-                >
-                  Search
-                </Button>
-              </Stack>
-            </Stack>
-          </Stack>
+    <div className="products">
+      <Container maxWidth="lg">
+        {/* A. PAGE HEADER */}
+        <header className="furnova-products-header">
+          <h1 className="furnova-collection-title">FURNOVA Collection</h1>
 
-          <Stack className={"dishes-filter-section"}>
-            <Stack className={"dishes-filter-box"}>
-              <Button
-                variant={"contained"}
-                className={"order"}
-                color={
-                  productSearch.order === "createdAt" ? "primary" : "secondary"
-                }
-                onClick={() => searchOrderHandler("createdAt")}
-              >
-                Newest
-              </Button>
-              <Button
-                variant={"contained"}
-                className={"order"}
-                color={
-                  productSearch.order === "productPrice"
-                    ? "primary"
-                    : "secondary"
-                }
-                onClick={() => searchOrderHandler("productPrice")}
-              >
-                Price
-              </Button>
-              <Button
-                variant={"contained"}
-                className={"order"}
-                color={
-                  productSearch.order === "productViews"
-                    ? "primary"
-                    : "secondary"
-                }
-                onClick={() => searchOrderHandler("productViews")}
-              >
-                Popular
-              </Button>
-            </Stack>
-          </Stack>
+          <div className="furnova-search-bar">
+            <input
+              type="search"
+              className="furnova-search-input"
+              name="productSearch"
+              placeholder="Search furniture..."
+              aria-label="Search furniture"
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") searchProductHandler();
+              }}
+            />
+            <Button
+              variant="contained"
+              className="furnova-search-btn"
+              endIcon={<SearchIcon sx={{ fontSize: 18 }} />}
+              onClick={searchProductHandler}
+            >
+              SEARCH
+            </Button>
+          </div>
+        </header>
 
-          <Stack className={"list-category-section"}>
-            <Stack className={"product-category"}>
-              <div className={"category-main"}>
-                <Button
-                  variant={"contained"}
-                  color={
-                    productSearch.productCollection === ProductCollection.OTHER
-                      ? "primary"
-                      : "secondary"
-                  }
-                  onClick={() =>
-                    searchCollectionHandler(ProductCollection.OTHER)
-                  }
+        {/* B. SORTING CONTROLS */}
+        <div className="furnova-products-toolbar">
+          <div
+            className="furnova-sort-group"
+            role="group"
+            aria-label="Sort products"
+          >
+            <button
+              type="button"
+              className={`furnova-sort-btn ${
+                productSearch.order === "createdAt" ? "active" : ""
+              }`}
+              onClick={() => searchOrderHandler("createdAt")}
+            >
+              NEWEST
+            </button>
+
+            <button
+              type="button"
+              className={`furnova-sort-btn ${
+                productSearch.order === "productPrice" ? "active" : ""
+              }`}
+              onClick={() => searchOrderHandler("productPrice")}
+            >
+              <span>PRICE</span>
+              {productSearch.order === "productPrice" &&
+                (priceAsc ? (
+                  <NorthIcon sx={{ fontSize: 14 }} />
+                ) : (
+                  <SouthIcon sx={{ fontSize: 14 }} />
+                ))}
+            </button>
+
+            <button
+              type="button"
+              className={`furnova-sort-btn ${
+                productSearch.order === "productViews" ? "active" : ""
+              }`}
+              onClick={() => searchOrderHandler("productViews")}
+            >
+              POPULAR
+            </button>
+          </div>
+        </div>
+
+        {/* C & D. SIDEBAR + PRODUCTS GRID */}
+        <div className="furnova-products-body">
+          {/* C. PRODUCT CATEGORIES SIDEBAR */}
+          <aside
+            className="furnova-category-sidebar"
+            aria-label="Furniture categories"
+          >
+            {CATEGORY_ITEMS.map((cat) => {
+              const isSelected = productSearch.productCollection === cat.value;
+              return (
+                <button
+                  key={cat.value}
+                  type="button"
+                  className={`furnova-category-tab ${
+                    isSelected ? "active" : ""
+                  }`}
+                  onClick={() => searchCollectionHandler(cat.value)}
                 >
-                  Decor
-                </Button>
+                  <span>{cat.label}</span>
+                </button>
+              );
+            })}
+          </aside>
+
+          {/* D. PRODUCTS GRID */}
+          <section className="furnova-grid-area">
+            {loading ? (
+              <div className="furnova-state-box">
+                <CircularProgress size={32} sx={{ color: "#CC7055" }} />
+                <p>Curating pieces...</p>
+              </div>
+            ) : errorMsg ? (
+              <div className="furnova-state-box">
+                <p>{errorMsg}</p>
                 <Button
-                  variant={"contained"}
-                  color={
-                    productSearch.productCollection ===
-                    ProductCollection.LIGHTING
-                      ? "primary"
-                      : "secondary"
-                  }
-                  onClick={() =>
-                    searchCollectionHandler(ProductCollection.LIGHTING)
-                  }
+                  variant="outlined"
+                  className="furnova-reset-btn"
+                  onClick={() => setProductSearch({ ...productSearch })}
                 >
-                  Lighting
-                </Button>
-                <Button
-                  variant={"contained"}
-                  color={
-                    productSearch.productCollection === ProductCollection.TABLE
-                      ? "primary"
-                      : "secondary"
-                  }
-                  onClick={() =>
-                    searchCollectionHandler(ProductCollection.TABLE)
-                  }
-                >
-                  Tables
-                </Button>
-                <Button
-                  variant={"contained"}
-                  color={
-                    productSearch.productCollection === ProductCollection.CHAIR
-                      ? "primary"
-                      : "secondary"
-                  }
-                  onClick={() =>
-                    searchCollectionHandler(ProductCollection.CHAIR)
-                  }
-                >
-                  Chairs
-                </Button>
-                <Button
-                  variant={"contained"}
-                  color={
-                    productSearch.productCollection === ProductCollection.SOFA
-                      ? "primary"
-                      : "secondary"
-                  }
-                  onClick={() =>
-                    searchCollectionHandler(ProductCollection.SOFA)
-                  }
-                >
-                  Sofas
+                  Retry
                 </Button>
               </div>
-            </Stack>
+            ) : displayedProducts.length > 0 ? (
+              <div className="furnova-products-grid">
+                {displayedProducts.map((product: Product) => {
+                  const imagePath = product.productImages?.[0]
+                    ? `${serverApi}/${product.productImages[0]}`
+                    : "/img/default.jpeg";
 
-            <Stack className={"product-wrapper"}>
-              {products.length !== 0 ? (
-                products.map((product: Product) => {
-                  const imagePath = `${serverApi}/${product.productImages[0]}`;
                   return (
-                    <Stack
+                    <article
                       key={product._id}
-                      className={"product-card"}
+                      className="furnova-product-card"
                       onClick={() => chooseFurnitureHandler(product._id)}
                     >
-                      <Stack
-                        className={"product-img"}
-                        sx={{ backgroundImage: `url(${imagePath})` }}
-                      >
-                        <div className={"product-sale"}>{product.productSize}</div>
-                        <Button
-                          className={"shop-btn"}
-                          onClick={(e) => {
-                            onAdd({
-                              _id: product._id,
-                              quantity: 1,
-                              name: product.productName,
-                              price: product.productPrice,
-                              image: product.productImages[0],
-                            });
-                            e.stopPropagation();
-                          }}
-                        >
-                          <img
-                            src={"/icons/shopping-cart.svg"}
-                            alt="Add to cart"
-                            style={{ display: "flex" }}
-                          />
-                        </Button>
-                        <Button className={"view-btn"} sx={{ right: "36px" }}>
-                          <Badge
-                            badgeContent={product.productViews}
-                            color="primary"
-                          >
-                            <RemoveRedEyeIcon
-                              sx={{
-                                color:
-                                  product.productViews === 0 ? "gray" : "white",
-                              }}
-                            />
-                          </Badge>
-                        </Button>
-                      </Stack>
-                      <Box className={"product-desc"}>
-                        <span className={"product-title"}>
-                          {product.productName}
-                        </span>
-                        <div className={"product-desc"}>
-                          <MonetizationOnIcon sx={{ mr: "4px", fontSize: 20 }} />
-                          {product.productPrice}
-                        </div>
-                      </Box>
-                    </Stack>
-                  );
-                })
-              ) : (
-                <Box className="no-data">No pieces found in this collection.</Box>
-              )}
-            </Stack>
-          </Stack>
+                      <div className="furnova-card-media">
+                        {product.productSize && (
+                          <span className="furnova-size-badge">
+                            {product.productSize}
+                          </span>
+                        )}
 
-          <Stack className={"pagination-section"}>
-            <Pagination
-              count={
-                products.length !== 0
-                  ? productSearch.page + 1
-                  : productSearch.page
-              }
-              page={productSearch.page}
-              renderItem={(item) => (
-                <PaginationItem
-                  components={{
-                    previous: ArrowBackIcon,
-                    next: ArrowForwardIcon,
-                  }}
-                  {...item}
-                  color={"primary"}
+                        <button
+                          type="button"
+                          className="furnova-quick-cart-btn"
+                          title="Add to basket"
+                          aria-label={`Add ${product.productName} to basket`}
+                          onClick={(e) => handleQuickAdd(e, product)}
+                        >
+                          <ShoppingBagOutlinedIcon sx={{ fontSize: 17 }} />
+                        </button>
+
+                        <img
+                          src={imagePath}
+                          alt={product.productName}
+                          className="furnova-card-img"
+                          loading="lazy"
+                        />
+                      </div>
+
+                      <div className="furnova-card-info">
+                        <h2 className="furnova-card-title">
+                          {product.productName}
+                        </h2>
+                        <span className="furnova-card-price">
+                          ${product.productPrice.toLocaleString()}
+                        </span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="furnova-state-box">
+                <h3>No Pieces Found</h3>
+                <p>
+                  No furniture matched your current filter or search criteria.
+                </p>
+                {(productSearch.search ||
+                  productSearch.productCollection !==
+                    ProductCollection.SOFA) && (
+                  <Button
+                    variant="outlined"
+                    className="furnova-reset-btn"
+                    onClick={() => {
+                      setSearchText("");
+                      setProductSearch({
+                        page: 1,
+                        limit: 9,
+                        order: "createdAt",
+                        productCollection: ProductCollection.SOFA,
+                        search: "",
+                      });
+                    }}
+                  >
+                    Reset Filters
+                  </Button>
+                )}
+              </div>
+            )}
+
+            {/* E. PAGINATION */}
+            {!loading && displayedProducts.length > 0 && (
+              <div className="furnova-pagination-wrap">
+                <Pagination
+                  count={totalPages}
+                  page={productSearch.page}
+                  onChange={paginationHandler}
+                  className="furnova-pagination"
+                  renderItem={(item) => (
+                    <PaginationItem
+                      components={{
+                        previous: ArrowBackIcon,
+                        next: ArrowForwardIcon,
+                      }}
+                      {...item}
+                    />
+                  )}
                 />
-              )}
-              onChange={paginationHandler}
-            />
-          </Stack>
-        </Stack>
+              </div>
+            )}
+          </section>
+        </div>
       </Container>
 
-      <div className={"brands-logo"}>
-        <Container className={"family-brands"}>
-          <Box className={"category-title"}>Partner Ateliers & Studios</Box>
-          <Stack className={"brand-list"}>
-            <Box className={"review-box"}>
+      {/* PRESERVED PARTNER ATELIERS & SHOWROOM LOCATION */}
+      <div className="brands-logo">
+        <Container className="family-brands">
+          <Box className="category-title">Partner Ateliers &amp; Studios</Box>
+          <div className="brand-list">
+            <Box className="review-box">
               <img
-                src={"https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80"}
+                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80"
                 alt="Nordic Form"
               />
             </Box>
-            <Box className={"review-box"}>
+            <Box className="review-box">
               <img
-                src={"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80"}
+                src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80"
                 alt="Atelier Kyoto"
               />
             </Box>
-            <Box className={"review-box"}>
+            <Box className="review-box">
               <img
-                src={"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80"}
+                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80"
                 alt="Casa Milano"
               />
             </Box>
-            <Box className={"review-box"}>
+            <Box className="review-box">
               <img
-                src={"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80"}
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80"
                 alt="Studio Oslo"
               />
             </Box>
-          </Stack>
+          </div>
         </Container>
       </div>
 
-      <div className={"address"}>
+      <div className="address">
         <Container>
-          <Stack className={"address-area"}>
-            <Box className={"title"}>Flagship Showroom Location</Box>
+          <div className="address-area">
+            <Box className="title">Flagship Showroom Location</Box>
             <iframe
               title="FURNOVA Seoul Flagship"
-              style={{ marginTop: "48px", border: 0, borderRadius: "16px" }}
+              style={{ marginTop: "40px", border: 0, borderRadius: "16px" }}
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3163.896245324234!2d126.993645!3d37.534532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca24903152c3f%3A0x60260d1f3a6d5d62!2sItaewon-ro%2C%20Yongsan-gu%2C%20Seoul!5e0!3m2!1sen!2skr!4v1757106097524!5m2!1sen!2skr"
               width="100%"
-              height="460"
+              height="440"
               referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </Stack>
+            />
+          </div>
         </Container>
       </div>
     </div>

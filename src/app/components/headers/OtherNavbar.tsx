@@ -49,11 +49,45 @@ export default function OtherNavbar(props: OtherNavbarProps) {
         <Stack className="menu">
           <Box>
             <NavLink to="/" className="furnova-brand-link">
-              <img
+              <svg
                 className="brand-icon"
-                src="/img/favicon.png"
-                alt="FURNOVA Icon"
-              />
+                width="28"
+                height="28"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <rect
+                  x="1.5"
+                  y="1.5"
+                  width="29"
+                  height="29"
+                  rx="8"
+                  stroke="#CC7055"
+                  strokeWidth="1.5"
+                />
+                {/* Architectural lounge chair silhouette */}
+                <path
+                  d="M9.5 14.5V11.5C9.5 9.84315 10.8431 8.5 12.5 8.5H19.5C21.1569 8.5 22.5 9.84315 22.5 11.5V14.5"
+                  stroke="#F8F7FC"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M7.5 15.5C7.5 14.6716 8.17157 14 9 14H23C23.8284 14 24.5 14.6716 24.5 15.5V18.5C24.5 19.6046 23.6046 20.5 22.5 20.5H9.5C8.39543 20.5 7.5 19.6046 7.5 18.5V15.5Z"
+                  fill="#CC7055"
+                  fillOpacity="0.25"
+                  stroke="#F8F7FC"
+                  strokeWidth="1.6"
+                />
+                <path
+                  d="M11 20.5V24M21 20.5V24"
+                  stroke="#CC7055"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
               <span className="brand-wordmark">
                 FURNOVA<span className="brand-dot">.</span>
               </span>
@@ -84,7 +118,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             ) : null}
             <Box className={"hover-line"}>
               <NavLink to="/help" activeClassName={"underline"}>
-                Concierge
+                Help
               </NavLink>
             </Box>
 
