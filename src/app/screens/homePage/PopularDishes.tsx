@@ -20,19 +20,25 @@ export default function PopularDishes() {
 
   return (
     <section className="popular-dishes-frame">
-      <Container>
+      <Container maxWidth="lg">
         <Stack className="popular-section">
           <div className="section-header-row">
             <div>
               <span className="section-eyebrow">MOST ADMIRED</span>
               <Box className="category-title">Signature Pieces</Box>
+              <p className="section-subtitle">
+                Our most viewed architectural designs, chosen for enduring form
+                and tactile materiality.
+              </p>
             </div>
+
             <button
               type="button"
               className="section-view-all"
               onClick={() => history.push("/products")}
             >
-              Explore Full Catalog <ArrowOutwardIcon sx={{ fontSize: 16 }} />
+              <span>Explore Full Catalog</span>
+              <ArrowOutwardIcon sx={{ fontSize: 16 }} />
             </button>
           </div>
 
@@ -42,41 +48,70 @@ export default function PopularDishes() {
                 const imagePath = product.productImages?.[0]
                   ? `${serverApi}/${product.productImages[0]}`
                   : "/img/default.jpeg";
+                const formattedSize = product.productSize
+                  ? product.productSize.replace(/_/g, " ")
+                  : "";
 
                 return (
                   <article
                     key={product._id}
                     className="signature-card"
                     onClick={() => history.push(`/products/${product._id}`)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        history.push(`/products/${product._id}`);
+                      }
+                    }}
                   >
-                    <img
-                      src={imagePath}
-                      alt={product.productName}
-                      className="signature-card-img"
-                    />
-                    <div className="signature-card-gradient" />
-
-                    <div className="signature-card-top">
-                      <span className="signature-tag">
-                        {product.productCollection}
-                      </span>
-                      <span className="signature-views">
-                        <VisibilityOutlinedIcon sx={{ fontSize: 15 }} />
-                        {product.productViews}
-                      </span>
-                    </div>
-
-                    <div className="signature-card-bottom">
-                      <div className="signature-title-row">
-                        <h3>{product.productName}</h3>
-                        <span className="signature-price">
-                          ${product.productPrice}
+                    {/* UPPER GALLERY STAGE (FULL FURNITURE PROPORTIONS) */}
+                    <div className="signature-media-stage">
+                      <div className="signature-card-top">
+                        <span className="signature-tag">
+                          {product.productCollection}
+                        </span>
+                        <span
+                          className="signature-views"
+                          title="Showroom views"
+                        >
+                          <VisibilityOutlinedIcon sx={{ fontSize: 14 }} />
+                          {product.productViews ?? 0}
                         </span>
                       </div>
-                      <p>
+
+                      <img
+                        src={imagePath}
+                        alt={product.productName}
+                        className="signature-card-img"
+                        loading="lazy"
+                      />
+                    </div>
+
+                    {/* LOWER EDITORIAL PLINTH */}
+                    <div className="signature-card-bottom">
+                      <div className="signature-meta-line">
+                        {formattedSize && (
+                          <span className="signature-size-chip">
+                            {formattedSize}
+                          </span>
+                        )}
+                        <span className="signature-price">
+                          ${product.productPrice.toLocaleString()}
+                        </span>
+                      </div>
+
+                      <h3 className="signature-title">{product.productName}</h3>
+
+                      <p className="signature-desc">
                         {product.productDesc ||
                           "Sculpted solid wood silhouette crafted for contemporary living."}
                       </p>
+
+                      <div className="signature-card-cta">
+                        <span>Inspect Specification</span>
+                        <ArrowOutwardIcon sx={{ fontSize: 14 }} />
+                      </div>
                     </div>
                   </article>
                 );

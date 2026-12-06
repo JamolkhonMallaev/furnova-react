@@ -111,125 +111,204 @@
   color: #c86d51;
 }
 
-/* 2. SIGNATURE PIECES (POPULAR) */
-.homepage .popular-dishes-frame {
-  padding: 88px 0 44px;
+/* SIGNATURE PIECES (POPULAR DISHES) */
+.popular-dishes-frame {
+  width: 100%;
+  padding: 88px 0 96px;
+  background: #f3efe8;
+  color: #252525;
+}
+
+.popular-section {
+  width: 100%;
+}
+
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+
+.popular-dishes-frame .category-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #252525;
+  margin-bottom: 8px;
+}
+
+.section-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid #d9d0c3;
+  background: #ffffff;
+  color: #252525;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.section-view-all:hover {
+  border-color: #cc7055;
+  background: #cc7055;
+  color: #ffffff;
 }
 
 .signature-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 
 .signature-card {
-  position: relative;
-  height: 420px;
-  border-radius: 18px;
+  background: #23201e;
+  border: 1px solid #dfd7cb;
+  border-radius: 22px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   cursor: pointer;
-  background: #e8e1d5;
-  box-shadow: 0 14px 34px rgba(30, 30, 30, 0.06);
+  box-shadow: 0 12px 30px rgba(37, 37, 37, 0.06);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
 }
 
-.signature-card-img {
+.signature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(37, 37, 37, 0.14);
+}
+
+/* Upper Gallery Frame */
+.signature-media-stage {
+  position: relative;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.signature-card:hover .signature-card-img {
-  transform: scale(1.06);
-}
-
-.signature-card-gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(20, 18, 16, 0.14) 0%,
-    rgba(20, 18, 16, 0.1) 45%,
-    rgba(20, 18, 16, 0.86) 100%
-  );
+  aspect-ratio: 1 / 0.96;
+  background: #ffffff;
+  padding: 52px 20px 20px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .signature-card-top {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  right: 16px;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  z-index: 2;
+  gap: 8px;
 }
 
 .signature-tag {
-  padding: 5px 12px;
+  padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
+  background: #f4efe7;
+  border: 1px solid #e6ddd0;
+  color: #252525;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #1e1e1e;
 }
 
 .signature-views {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
+  gap: 4px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(30, 30, 30, 0.62);
-  backdrop-filter: blur(6px);
+  background: rgba(35, 32, 30, 0.78);
+  color: #f8f7fc;
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  color: #ffffff;
 }
 
+.signature-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.38s ease;
+}
+
+.signature-card:hover .signature-card-img {
+  transform: scale(1.05);
+}
+
+/* Lower Editorial Plinth */
 .signature-card-bottom {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 22px;
-  z-index: 2;
+  padding: 20px 20px 22px;
+  background: linear-gradient(180deg, #272320 0%, #1d1a18 100%);
+  color: #f8f7fc;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
 }
 
-.signature-title-row {
+.signature-meta-line {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 6px;
+  align-items: center;
+  gap: 8px;
 }
 
-.signature-title-row h3 {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 24px;
+.signature-size-chip {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
   font-weight: 700;
-  color: #ffffff;
-  margin: 0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a9a197;
 }
 
 .signature-price {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
-  color: #e8e1d5;
+  color: #d8b477;
 }
 
-.signature-card-bottom p {
+.signature-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.signature-card:hover .signature-title {
+  color: #e9dfd0;
+}
+
+.signature-desc {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 13px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #a9a197;
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -237,50 +316,122 @@
   overflow: hidden;
 }
 
-/* 3. NEW ARRIVALS */
-.homepage .new-products-frame {
-  padding: 64px 0 92px;
+.signature-card-cta {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #cc7055;
+  transition: color 0.2s ease;
+}
+
+.signature-card:hover .signature-card-cta {
+  color: #f8f7fc;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .signature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .popular-dishes-frame {
+    padding: 64px 0 72px;
+  }
+
+  .popular-dishes-frame .category-title {
+    font-size: 34px;
+  }
+
+  .signature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* NEW ARRIVALS SECTION */
+.new-products-frame {
+  width: 100%;
+  padding: 88px 0 96px;
+  background: #f8f7fc;
+  color: #252525;
+}
+
+.new-products-frame .main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.new-products-frame .category-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #252525;
+  margin-bottom: 10px;
 }
 
 .arrivals-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 
 .arrival-card {
   background: #ffffff;
-  border: 1px solid #eae6df;
-  border-radius: 16px;
+  border: 1px solid #e8e5e0;
+  border-radius: 20px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   cursor: pointer;
+  box-shadow: 0 10px 28px rgba(37, 37, 37, 0.035);
   transition:
     transform 0.25s ease,
-    box-shadow 0.25s ease;
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .arrival-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 36px rgba(30, 30, 30, 0.08);
+  transform: translateY(-5px);
+  border-color: #d8cfc3;
+  box-shadow: 0 18px 36px rgba(37, 37, 37, 0.08);
 }
 
+/* Media Stage */
 .arrival-media {
   position: relative;
-  aspect-ratio: 1 / 1;
-  background: #f1ede6;
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  background: #ffffff;
+  border-bottom: 1px solid #f2efe9;
+  padding: 22px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
 .arrival-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+  object-fit: contain;
+  transition: transform 0.35s ease;
 }
 
 .arrival-card:hover .arrival-media img {
-  transform: scale(1.04);
+  transform: scale(1.045);
 }
 
 .arrival-badge {
@@ -288,35 +439,68 @@
   top: 14px;
   left: 14px;
   z-index: 2;
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: #1e1e1e;
+  background: #252525;
+  color: #ffffff;
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ffffff;
 }
 
+.arrival-hover-pill {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e8e5e0;
+  color: #252525;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+
+.arrival-card:hover .arrival-hover-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card Body */
 .arrival-body {
-  padding: 18px 20px;
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
 }
 
 .arrival-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  gap: 8px;
 }
 
 .arrival-collection {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #8c877e;
+  color: #77736d;
 }
 
 .arrival-views {
@@ -324,33 +508,100 @@
   align-items: center;
   gap: 4px;
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 12px;
-  color: #8c877e;
+  font-size: 11.5px;
+  color: #9b968f;
+}
+
+.arrival-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #252525;
+  margin: 0;
+  min-height: 50px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.arrival-card:hover .arrival-title {
+  color: #cc7055;
 }
 
 .arrival-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #f2efe9;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-}
-
-.arrival-footer h4 {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  color: #1e1e1e;
-  margin: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .arrival-price {
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 16px;
   font-weight: 700;
-  color: #c86d51;
+  color: #cc7055;
+}
+
+.arrival-action-text {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #77736d;
+  transition: color 0.2s ease;
+}
+
+.arrival-card:hover .arrival-action-text {
+  color: #252525;
+}
+
+/* Bottom CTA */
+.arrivals-bottom-cta {
+  margin-top: 40px;
+}
+
+.arrivals-view-all-btn {
+  border-color: #d8cfc3 !important;
+  color: #252525 !important;
+  background-color: #ffffff !important;
+  border-radius: 999px !important;
+  padding: 10px 26px !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.arrivals-view-all-btn:hover {
+  border-color: #cc7055 !important;
+  color: #cc7055 !important;
+  background-color: #faf6f2 !important;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .arrivals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .new-products-frame {
+    padding: 64px 0 72px;
+  }
+
+  .new-products-frame .category-title {
+    font-size: 34px;
+  }
+
+  .arrivals-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ATELIER FILM / ADVERTISEMENT SHOWCASE */
